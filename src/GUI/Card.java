@@ -1,0 +1,40 @@
+package GUI;
+
+public class Card implements Cloneable{
+    static final String[] colors = {"red", "blue", "yellow", "green", "orange", "purple"};
+    static final String[] types = {"fire", "snow", "water"};
+    // 1-fire, 2-snow, 3-water
+
+    private int type;
+    private int number;
+    private String color;
+
+    public void setNumber(int number){
+        this.number = number;
+    }
+    public void setType(int type) {
+        this.type = type;
+    }
+    public void setColor(String color) {
+        this.color = color;
+    }
+
+    public int getNumber() {
+        return number;
+    }
+    public int getType() {
+        return type;
+    }
+    public String getColor() {
+        return color;
+    }
+
+    @Override public Card clone(){
+        try {
+            return (Card) super.clone();
+        } catch (CloneNotSupportedException e) {
+            throw new AssertionError();
+        }
+    }
+}
+
