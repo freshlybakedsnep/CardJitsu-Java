@@ -1,17 +1,18 @@
 To run the project, compile the packages and run the Launcher at src/GUI/
 
 #**Project Updates:**
+There's a lot to explain, so here's a TLDR of what's been finished so far and plans until D-Day.
 
 **Core Implementation**
 The base game has been finished and is running with the intended functionalities.
 -	Card class as the master blueprint for all Card objects.
 -	PowerCard interface implemented by PowerCard variants.
-    - Additionally, two classes (hasTarget and NumberChange) are created to contain PowerCards that share similar behaviors.
--	CardPool class responsible for creating the prototypes to be used for gameplay.
+    - Additionally, two classes (hasTarget and NumberChange) are created to contain PowerCards that share similar behaviors, with child classes for the variant itself.
+-	CardPool class responsible for creating the prototypes to be used for gameplay (Builder + Factory).
 -	Player class stores relevant information for gameplay (hand, score, etc.)
-    - Nested Classes for tracking scores on each elemental type (ScoreTracker) and a GUI element (ScoreCard)
+    - Nested Classes for tracking scores on each elemental type (ScoreTracker) and a GUI element (ScoreCard).
 -	EventHandler class is responsible for the gameplay and logic.
-    - basically the Logic class but with GUI capabilities
+    - basically the Logic class but adapted with GUI capabilities in mind (waits until button press).
 
 **GUI Implementations**
 -	Launcher is simply a separate file solely for launching the game window.
@@ -28,6 +29,7 @@ The base game has been finished and is running with the intended functionalities
 - Customizeable probability for each PowerCard variant to appear.
 - Field for userinput to change the player's name prior to starting the game.
 - How to play screen detailing rules and information about the game.
+- TDD... yes. haha. kept pushing it off until i forgot to do it.
 
 **Uncertain Implementations:**
 - the planned A.I./Algorithm (vs. Computer) might be scrapped due to time constraints and lack of experience and knowledge to implement it.
