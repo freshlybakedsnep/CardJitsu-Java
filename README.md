@@ -10,7 +10,7 @@ The base game has been finished and is running with the intended functionalities
     - Additionally, two classes (hasTarget and NumberChange) are created to contain PowerCards that share similar behaviors, with child classes for the variant itself.
 -	CardPool class responsible for creating the prototypes to be used for gameplay (Builder + Factory).
 -	Player class stores relevant information for gameplay (hand, score, etc.)
-    - Nested Classes for tracking scores on each elemental type (ScoreTracker) and a GUI element (ScoreCard).
+    - Nested Classes for tracking scores on each elemental type (ScoreTracker) and GUI element of it (ScoreCard).
 -	EventHandler class is responsible for the gameplay and logic.
     - basically the Logic class but adapted with GUI capabilities in mind (waits until button press).
 
@@ -18,9 +18,9 @@ The base game has been finished and is running with the intended functionalities
 -	Launcher is simply a separate file solely for launching the game window.
 -	MainWindow is an unfinished implementation of a Main Menu Screen (currently only has Play button to proceed to GameplayWindow)
     - has a functioning CLOSE button.
-    - set to be unresizeable to not affect the fixed dimensions set prior.
+    - set to be unresizeable to not affect the fixed dimensions set up prior.
 -	GameplayWindow simply sections for overlaying GUI elements displayed on screen.
--	PlayerField as a container that sections GUI elements belonging to each player.
+-	PlayerField as a container that sections and initializes related GUI elements belonging to each player.
 -	InteractiveCard as a functioning GUI element that can be interacted with.
 -	Can now hover over PowerCard graphics to show hints about what it does.
 
