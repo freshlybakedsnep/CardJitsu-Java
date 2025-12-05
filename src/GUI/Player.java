@@ -30,7 +30,6 @@ public class Player{
             sc.setIcon(new ImageIcon (getImage(Card.types[card.getType()], 65, 65)));
             sc.setBorder(BorderFactory.createMatteBorder(5,5,5,5, Color.white));
         }
-
     }
 
     private final ScoreTracker[] scores = new ScoreTracker[3];
