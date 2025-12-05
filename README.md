@@ -30,5 +30,5 @@ The base game has been finished and is running with the intended functionalities
 - How to play screen detailing rules and information about the game.
 
 **Uncertain Implementations:**
-- the planned A.I. / Algorithm might be scrapped due to time constraints and lack of experience in implementing it.
-- Pausing and Continuing from unfinished game (Save States).
+- the planned A.I./Algorithm (vs. Computer) might be scrapped due to time constraints and lack of experience and knowledge to implement it.
+- a system that handles Pausing an ongoing game, return to Main Menu, and Continuing from unfinished game or Starting a new game. (Save States)
