@@ -1,6 +1,6 @@
 To run the project, compile the packages and run the Launcher at src/GUI/
 
-##**Project Updates:**
+#**Project Updates:**
 **Core Implementation**
 The base game has been finished and is running with the intended functionalities.
 -	Card class as the master blueprint for all Card objects.
