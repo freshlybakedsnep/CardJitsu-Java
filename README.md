@@ -1,2 +1,33 @@
-src/GUI/Launcher
-- main file to run GUI
+To run the project, compile the packages and run the Launcher at src/GUI/
+
+##**Project Updates:**
+**Core Implementation**
+The base game has been finished and is running with the intended functionalities.
+-	Card class as the master blueprint for all Card objects.
+-	PowerCard interface implemented by PowerCard variants.
+    - Additionally, two classes (hasTarget and NumberChange) are created to contain PowerCards that share similar behaviors.
+-	CardPool class responsible for creating the prototypes to be used for gameplay.
+-	Player class stores relevant information for gameplay (hand, score, etc.)
+    - Nested Classes for tracking scores on each elemental type (ScoreTracker) and a GUI element (ScoreCard)
+-	EventHandler class is responsible for the gameplay and logic.
+    - basically the Logic class but with GUI capabilities
+
+**GUI Implementations**
+-	Launcher is simply a separate file solely for launching the game window.
+-	MainWindow is an unfinished implementation of a Main Menu Screen (currently only has Play button to proceed to GameplayWindow)
+    - has a functioning CLOSE button.
+    - set to be unresizeable to not affect the fixed dimensions set prior.
+-	GameplayWindow simply sections for overlaying GUI elements displayed on screen.
+-	PlayerField as a container that sections GUI elements belonging to each player.
+-	InteractiveCard as a functioning GUI element that can be interacted with.
+-	Can now hover over PowerCard graphics to show hints about what it does.
+
+**To be implemented:**
+- Toggle which PowerCard variants are active
+- Customizeable probability for each PowerCard variant to appear.
+- Field for userinput to change the player's name prior to starting the game.
+- How to play screen detailing rules and information about the game.
+
+**Uncertain Implementations:**
+- the planned A.I. / Algorithm might be scrapped due to time constraints and lack of experience in implementing it.
+- Pausing and Continuing from unfinished game (Save States).
