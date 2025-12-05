@@ -8,7 +8,7 @@ The base game has been finished and is running with the intended functionalities
 -	Card class as the master blueprint for all Card objects.
 -	PowerCard interface implemented by PowerCard variants.
     - Additionally, two classes (hasTarget and NumberChange) are created to contain PowerCards that share similar behaviors, with child classes for the variant itself.
--	CardPool class responsible for creating the prototypes to be used for gameplay (Builder + Factory).
+-	CardPool class responsible for creating the prototypes (Builder + Factory) and cloning them to be used for gameplay.
 -	Player class stores relevant information for gameplay (hand, score, etc.)
     - Nested Classes for tracking scores on each elemental type (ScoreTracker) and GUI element of it (ScoreCard).
 -	EventHandler class is responsible for the gameplay and logic.
