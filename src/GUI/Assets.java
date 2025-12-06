@@ -49,8 +49,9 @@ public class Assets {
         fetch("reverse", "/assets/reverse.png");
 
         fetch("null", "/assets/null.png");
+        fetch("logo", "/assets/logo.png");
+        fetch("cardBack", "/assets/cardback.png");
     }
-
 
     private static void fetch(String item, String path){
         try{

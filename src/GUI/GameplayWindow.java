@@ -17,6 +17,8 @@ public class GameplayWindow {
     JPanel cardsPane = new JPanel(new BorderLayout(0,0));
     JPanel scorePane = new JPanel(new BorderLayout(0,0));
 
+    CardPool deck = new CardPool();
+
     public GameplayWindow(){
         eventHandler = new EventHandler();
 
@@ -41,7 +43,6 @@ public class GameplayWindow {
 
         createUIItems();
 
-        CardPool deck = new CardPool();
         playerL = new Player("Player 1", left, deck, eventHandler);
         playerR = new Player("Player 2", right, deck, eventHandler);
     }

@@ -10,6 +10,13 @@ public class CardPool{
     int powCMax = 12;
 
     static class Deck{
+
+        public Deck(String name, String hint){
+            this.name = name;
+            this.hint = hint;
+        }
+
+        String name, hint;
         boolean isActive = true;
         int weight = 1;
         private final ArrayList<Card> cards = new ArrayList<>();
@@ -19,19 +26,20 @@ public class CardPool{
         }
     }
 
-    private final ArrayList<Deck> cards = new ArrayList<>();
-    private final Deck normal = new Deck();
-    private final Deck increase = new Deck();
-    private final Deck decrease = new Deck();
-    private final Deck reversal = new Deck();
-    private final Deck block = new Deck();
-    private final Deck morph = new Deck();
-    private final Deck discardElement = new Deck();
-    private final Deck discardColorRandom = new Deck();
-    private final Deck discardColorAll = new Deck();
+    final ArrayList<Deck> cards = new ArrayList<>();
+    private final Deck normal = new Deck("Default", "Basic");
+    private final Deck increase = new Deck("Increase", "Increases number of next card you play by 2");
+    private final Deck decrease = new Deck("Decrease", "Decreases number of next card the opponent plays by 2");
+    private final Deck reversal = new Deck("Reverse", "Lower cards score higher for one turn");
+    private final Deck block = new Deck("Block", "Blocks the opponent from playing a card of a certain element for one turn");
+    private final Deck morph = new Deck("Change Element", "All cards of a certain element are changed to a different element for one turn");
+    private final Deck discardElement = new Deck("Discard Random Element", "Removes a random card of a certain element from the opponent's hand");
+    private final Deck discardColorRandom = new Deck("Discard Random Color (Single)", "Removes a random card of a certain color from the opponent's hand");
+    private final Deck discardColorAll = new Deck("Discard Random Color (All)", "Removes all cards of a certain color from the opponent's hand");
 
     int totalPower;
     double normalCardRate = 0.4;
+    boolean pcEnabled = true;
 
     private void initializeCards(Card base, int start, int end, Deck... decks){
         for(Deck d : decks){
@@ -113,16 +121,15 @@ public class CardPool{
         cards.add(discardColorRandom);
         cards.add(discardColorAll);
         updateTotalPower();
-
-
     }
 
     private Deck getDeck(){
         double px = Math.random();
-        if(px > normalCardRate){
+        if(px > normalCardRate && pcEnabled){
             double p = Math.random();
             double weight = 0;
             for (Deck card : cards) {
+                if(!card.isActive) continue;
                 if (p >= weight / totalPower && p < (weight + card.weight) / totalPower) {
                     return card;
                 }
@@ -132,13 +139,14 @@ public class CardPool{
         return normal;
     }
 
-    private void updateTotalPower(){
+    void updateTotalPower(){
         totalPower = 0;
         for(Deck deck : cards){
             if(deck.isActive){
                 totalPower += deck.weight;
             }
         }
+        pcEnabled = (totalPower != 0);
     }
 
     public Card draw(){
