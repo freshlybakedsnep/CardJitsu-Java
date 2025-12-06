@@ -1,8 +1,11 @@
 To run the project, compile the packages and run the Launcher at src/GUI/
 
+**Changelog:**
+#12/5/2025:
+- uploaded code to repository
+
 #**Project Updates:**
 There's a lot to explain, so here's a TLDR of what's been finished so far and plans until D-Day.
-
 
 **Core Implementation**
 The base game has been finished and is running with the intended functionalities.
@@ -38,3 +41,15 @@ The base game has been finished and is running with the intended functionalities
 **Uncertain Implementations:**
 - the planned A.I./Algorithm (vs. Computer) might be scrapped due to time constraints and lack of experience and knowledge to implement it.
 - a system that handles Pausing an ongoing game, return to Main Menu, and Continuing from unfinished game or Starting a new game. (Save States)
+
+
+
+#12/7/2025:
+- Updated Main Menu Screen visuals
+  - Added a new custom logo
+  - Added a functional Settings pane
+    - Can now toggle which Power Cards are present in gameplay
+    - Can now control the probability of each individual Power Card variant (and overall likelihood of getting a Power Card).
+    - (still finding a way to somehow center ts to the window lol).
+  - Added dummy buttons for rules and continuing a previous game (not yet functioning for now).
+
