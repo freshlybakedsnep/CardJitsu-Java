@@ -63,7 +63,7 @@ public class InteractiveCard {
         foreground = new JLabel();
         foreground.setOpaque(true);
         foreground.setBounds((int)(Math.pow(2, mult)-1),(int)(Math.pow(2, mult)-2), typeIcon, font+ typeIcon +4);
-        foreground.setFont(new Font("Burbank Big Cd Bd", Font.PLAIN, font));
+        foreground.setFont((Assets.basic.deriveFont(Font.PLAIN, font)));
         foreground.setVerticalTextPosition(SwingConstants.BOTTOM);
         foreground.setHorizontalTextPosition(SwingConstants.CENTER);
         foreground.setHorizontalAlignment(SwingConstants.LEFT);

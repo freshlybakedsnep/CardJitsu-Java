@@ -93,7 +93,7 @@ public class GameplayWindow {
         centerBox.add(restart, gbc);
 
             JLabel message = new JLabel();
-                message.setFont(new Font("Candombe", Font.PLAIN, 64));
+                message.setFont(Assets.styled.deriveFont(Font.PLAIN, 64));
                 message.setOpaque(false);
                 message.setVisible(false);
                 gbc.gridy = 1;
@@ -107,7 +107,7 @@ public class GameplayWindow {
     }
 
     private void lameButton(AbstractButton btn){
-        btn.setFont(new Font("Candombe", Font.PLAIN, 32));
+        btn.setFont(Assets.styled.deriveFont(Font.PLAIN, 32));
         btn.setFocusable(false);
         btn.setContentAreaFilled(false);
         btn.setFocusPainted(false);

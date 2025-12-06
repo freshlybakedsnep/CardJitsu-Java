@@ -4,14 +4,38 @@ import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
 public class Assets {
     private static final Map<String, BufferedImage> IMAGES = new HashMap<>();
+    public static Font styled, basic, fun;
 
-    static{
+    static {
+        try {
+            InputStream is = Assets.class.getResourceAsStream("/assets/A.C.M.E. Explosive.ttf");
+            assert is != null;
+            fun = Font.createFont(Font.TRUETYPE_FONT, is);
+        } catch (FontFormatException | IOException e) {
+            throw new RuntimeException(e);
+        }
+        try {
+            InputStream is = Assets.class.getResourceAsStream("/assets/burbankbigcondensed_bold.otf");
+            assert is != null;
+            basic = Font.createFont(Font.TRUETYPE_FONT, is);
+        } catch (FontFormatException | IOException e) {
+            throw new RuntimeException(e);
+        }
+        try {
+            InputStream is = Assets.class.getResourceAsStream("/assets/candombe.ttf");
+            assert is != null;
+            styled = Font.createFont(Font.TRUETYPE_FONT, is);
+        } catch (FontFormatException | IOException e) {
+            throw new RuntimeException(e);
+        }
+
         fetch("deck", "/assets/deck.png");
 
         fetch("fire", "/assets/fire.png");

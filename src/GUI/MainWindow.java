@@ -57,9 +57,7 @@ public class MainWindow {
         lameButton(rules);
 
         JButton settingsBtn = new JButton("Settings");
-        settingsBtn.addActionListener(e->{
-            settings.setVisible(true);
-        });
+        settingsBtn.addActionListener(e-> settings.setVisible(true));
         lameButton(settingsBtn);
 
         titleScreen.setLayout(new BoxLayout(titleScreen, BoxLayout.Y_AXIS));
@@ -89,7 +87,7 @@ public class MainWindow {
     }
 
     private void lameButton(AbstractButton btn){
-        btn.setFont(new Font("Burbank Big Cd Bd", Font.PLAIN, 24));
+        btn.setFont(Assets.basic.deriveFont(Font.PLAIN, 24));
         btn.setFocusable(false);
         btn.setFocusPainted(false);
         btn.setAlignmentX(Component.CENTER_ALIGNMENT);

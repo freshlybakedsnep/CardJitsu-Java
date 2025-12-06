@@ -36,7 +36,7 @@ public class PlayerField{
                 nameArea.setLayout(orientation);
                 nameArea.setBackground(Color.orange);
                     name = new JLabel();
-                    name.setFont(new Font("A.C.M.E. Explosive", Font.PLAIN, 16));
+                    name.setFont(Assets.fun.deriveFont(Font.PLAIN, 16));
                     name.setForeground(Color.BLACK);
                 nameArea.add(name);
 
