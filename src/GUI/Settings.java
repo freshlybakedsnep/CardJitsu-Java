@@ -30,9 +30,7 @@ public class Settings {
 
         JSlider rate = new JSlider(1, 99, (int)((1-deck.normalCardRate)*100));
         rate.setMaximumSize(new Dimension(200, 40));
-        rate.addChangeListener(e -> {
-            deck.normalCardRate = (double) ((100 - rate.getValue())/100);
-        });
+        rate.addChangeListener(e -> deck.normalCardRate = (double) ((100 - rate.getValue())/100));
         Hashtable<Integer, JLabel> label = new Hashtable<>();
         label.put(1, new JLabel("0%"));
         label.put(99, new JLabel("100%"));
