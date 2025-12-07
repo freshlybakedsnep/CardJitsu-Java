@@ -43,14 +43,17 @@ The base game has been finished and is running with the intended functionalities
 - a system that handles Pausing an ongoing game, return to Main Menu, and Continuing from unfinished game or Starting a new game. (Save States)
 
 
-
 #12/7/2025:
-- Updated Main Menu Screen visuals:
-  - Added a new custom logo.
-  - Added a functional Settings pane.
-    - Can now toggle which Power Cards are present in gameplay.
-    - Can now control the probability of each individual Power Card variant (and overall likelihood of getting a Power Card).
-    - (still finding a way to somehow center ts to the window lol)
-  - Added dummy buttons for rules and continuing a previous game (not yet functioning for now).
 - Added font files and refactored code to accomodate fonts.
-
+- Can now go back to Title Screen with a button.
+- Added a functional Settings pane.
+  - Can now toggle which Power Cards are present in gameplay.
+  - Can now control the probability of each individual Power Card variant (and overall likelihood of getting a Power Card).
+  - Opening the settings pane will "end" any running round.
+- Updated Title Screen visuals:
+  - Added a new custom logo.
+  - Added buttons for other functions:
+    - New Game: starts a new game (resets if a game was in progress prior)
+    - Continue Game: resumes a game that was in progress prior (a rather bad implementation of a save state lol).
+    - How to Play: shows a panel of rules for the game.
+    - Settings: shows the Settings pane
