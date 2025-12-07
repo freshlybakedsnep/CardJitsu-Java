@@ -3,11 +3,10 @@ import java.util.*;
 
 public class CardPool{
     Random r = new Random();
-
-    int baseMin = 2;
-    int baseMax = 8;
-    int powCMin = 9;
-    int powCMax = 12;
+    int baseMin = 2, baseMax = 8, powCMin = 9, powCMax = 12;
+    int totalPower;
+    double normalCardRate = 0.9;
+    boolean pcEnabled = true;
 
     static class Deck{
 
@@ -36,10 +35,6 @@ public class CardPool{
     private final Deck discardElement = new Deck("Discard Random Element", "Removes a random card of a certain element from the opponent's hand");
     private final Deck discardColorRandom = new Deck("Discard Random Color (Single)", "Removes a random card of a certain color from the opponent's hand");
     private final Deck discardColorAll = new Deck("Discard Random Color (All)", "Removes all cards of a certain color from the opponent's hand");
-
-    int totalPower;
-    double normalCardRate = 0.9;
-    boolean pcEnabled = true;
 
     private void initializeCards(Card base, int start, int end, Deck... decks){
         for(Deck d : decks){

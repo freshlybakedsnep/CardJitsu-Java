@@ -5,10 +5,9 @@ import javax.swing.text.NumberFormatter;
 import java.awt.*;
 import java.awt.event.*;
 import java.text.NumberFormat;
-import java.util.Hashtable;
+import java.util.*;
 
 public class Settings {
-
     JPanel pane = new JPanel(new GridBagLayout());
     JButton saveBtn;
 

@@ -33,25 +33,21 @@ public class Player{
     }
 
     private final ScoreTracker[] scores = new ScoreTracker[3];
-
     private final EventHandler eventHandler;
     private final PlayerField field;
-    final JButton lockCardButton, startButton;
     private final CardPool deck;
-
     private final ButtonGroup selection = new ButtonGroup();
     private int index;
 
     String name;
-    boolean isAffected, isWinner,
-            canPlay;
-    JLabel inflicted;
+    boolean isAffected, isWinner, canPlay;
     InteractiveCard cardPreview = new InteractiveCard(2.5);
     InteractiveCard[] hand = new InteractiveCard[5];
     Card playedCard;
-
     int blockedCards;
-    JLabel powerEffect;
+
+    JLabel powerEffect, inflicted;
+    final JButton lockCardButton, startButton;
 
     public Player(String name, PlayerField field, CardPool deck, EventHandler eventHandler){
         this.eventHandler = eventHandler;
@@ -231,7 +227,6 @@ public class Player{
                         }
                     }}}
         }
-
         if(isWinner){
             for(int i=0; i<3; i++){
                 src[i].setVisible(false);
@@ -239,9 +234,7 @@ public class Player{
                 eventHandler.scoreCard[i].setBackground(src[i].getBackground());
             }
         }
-
     }
-
 
     public void newPlayer(String pname){
         for(int x=0; x<3; x++){

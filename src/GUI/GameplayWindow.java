@@ -18,7 +18,6 @@ public class GameplayWindow {
     JPanel scorePane = new JPanel(new BorderLayout(0,0));
 
     JButton quit;
-
     CardPool deck = new CardPool();
 
     public GameplayWindow(){
