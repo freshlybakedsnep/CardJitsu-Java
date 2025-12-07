@@ -45,11 +45,12 @@ The base game has been finished and is running with the intended functionalities
 
 
 #12/7/2025:
-- Updated Main Menu Screen visuals
-  - Added a new custom logo
-  - Added a functional Settings pane
-    - Can now toggle which Power Cards are present in gameplay
+- Updated Main Menu Screen visuals:
+  - Added a new custom logo.
+  - Added a functional Settings pane.
+    - Can now toggle which Power Cards are present in gameplay.
     - Can now control the probability of each individual Power Card variant (and overall likelihood of getting a Power Card).
-    - (still finding a way to somehow center ts to the window lol).
+    - (still finding a way to somehow center ts to the window lol)
   - Added dummy buttons for rules and continuing a previous game (not yet functioning for now).
+- Added font files and refactored code to accomodate fonts.
 
