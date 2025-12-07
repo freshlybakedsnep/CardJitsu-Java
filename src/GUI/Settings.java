@@ -136,7 +136,7 @@ public class Settings {
     }
 
     static void formatToggle(JToggleButton btn){
-        btn.setFont(new Font("Burbank Big Cd Bd", Font.PLAIN, 24));
+        btn.setFont(Assets.basic.deriveFont(Font.PLAIN, 24));
         btn.setMaximumSize(new Dimension(50, 40));
         btn.setPreferredSize(new Dimension(50, 40));
         btn.setFocusable(false);

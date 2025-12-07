@@ -24,8 +24,6 @@ public class InteractiveCard {
     JLabel foreground;          // holds the card's type and number
 
     // display2: cardBack
-    static Image img = new ImageIcon("src\\assets\\cardback.png").getImage();
-
     private final int margin;
     private final int typeIcon;
     private final int powIcon;
@@ -46,7 +44,7 @@ public class InteractiveCard {
         cardContainer.setOpaque(false);
 
         // creating the cardBack display
-        JLabel cardBack = new JLabel(new ImageIcon(img.getScaledInstance(width, height, Image.SCALE_AREA_AVERAGING)));
+        JLabel cardBack = new JLabel(new ImageIcon(Assets.getImage("cardBack", width, height)));
 
         // JLayeredPane to for layering each component
         JLayeredPane cardFront = new JLayeredPane();

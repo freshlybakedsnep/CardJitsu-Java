@@ -98,7 +98,14 @@ class Discards extends hasTarget implements PowerCard{
 
     @Override
     public void triggerEffect(Player recipient, Phase phase) {
+        if(phase == Phase.BEGIN){
+            recipient.inflicted.setIcon(null);
+            recipient.inflicted.setToolTipText(null);
+        }
+
         if(phase != Phase.END) return;
+        recipient.inflicted.setIcon(new ImageIcon (getImage(getKey(this), 90, 90)));
+        recipient.inflicted.setToolTipText(getCardHint());
         ArrayList<Integer> targets = getApplicableTargets(recipient);
 
         Collections.shuffle(targets);

@@ -7,6 +7,7 @@ import static GUI.Assets.getImage;
 public class MainWindow {
     private final JFrame window;
     private final Settings settings;
+    private final Instructions instructions;
 
     // holds all our scenes
     CardLayout scenes = new CardLayout();
@@ -24,6 +25,7 @@ public class MainWindow {
     public MainWindow(){
         window = new JFrame();
         settings = new Settings(game.deck);
+        instructions = new Instructions();
     }
 
     public void initialize(){
@@ -56,19 +58,23 @@ public class MainWindow {
             scenes.show(mainPanel, "main");
             continueGame.setEnabled(game.eventHandler.onGoing);
         });
+
+        JButton rules = new JButton("How to play");
+        lameButton(rules);
+        rules.addActionListener(e -> {
+            instructions.update(0);
+            tabs.show(tabHolder, "rules");
+        });
+        instructions.close.addActionListener(e -> tabs.show(tabHolder, "none"));
+
+        JButton settingsBtn = new JButton("Settings");
+        settingsBtn.addActionListener(e-> tabs.show(tabHolder, "settings"));
+        lameButton(settingsBtn);
         // save settings
         settings.saveBtn.addActionListener(e -> {
             tabs.show(tabHolder, "none");
             continueGame.setEnabled(false);
         });
-
-        JButton rules = new JButton("How to play");
-        lameButton(rules);
-
-        JButton settingsBtn = new JButton("Settings");
-        settingsBtn.addActionListener(e-> tabs.show(tabHolder, "settings"));
-        lameButton(settingsBtn);
-
         // title menu contents
         {
             titleMenu.setSize(1280, 720);
@@ -102,6 +108,7 @@ public class MainWindow {
 
         tabHolder.add(blank, "none");
         tabHolder.add(settings.pane, "settings");
+        tabHolder.add(instructions.pane, "rules");
         tabHolder.setOpaque(false);
 
         titleScreen.add(titleMenu, Integer.valueOf(0));

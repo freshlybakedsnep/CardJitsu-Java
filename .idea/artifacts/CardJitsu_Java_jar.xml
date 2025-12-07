@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="CardJitsu Java:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/CardJitsu_Java_jar</output-path>
+    <root id="archive" name="CardJitsu Java.jar">
+      <element id="module-output" name="CardJitsu Java" />
+    </root>
+  </artifact>
+</component>
