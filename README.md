@@ -57,3 +57,10 @@ The base game has been finished and is running with the intended functionalities
     - Continue Game: resumes a game that was in progress prior (a rather bad implementation of a save state lol).
     - How to Play: shows a panel of rules for the game (not functioning as of now).
     - Settings: shows the Settings pane
+
+#12/8/2025:
+- Added a working How to Play tab. No graphics yet, just some haikus (from original game and some of mine) in a book/page mechanism.  
+- Refactored code to allow exporting as .jar executable file.
+  - it works with Launcher as main class.
+- still no TDD cuz yuh.
+- (vs. Computer) is definitely scrapped due to lacking preliminaries. 
