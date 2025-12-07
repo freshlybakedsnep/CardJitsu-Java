@@ -63,4 +63,4 @@ The base game has been finished and is running with the intended functionalities
 - Refactored code to allow exporting as .jar executable file.
   - it works with Launcher as main class.
 - still no TDD cuz yuh.
-- (vs. Computer) is definitely scrapped due to lacking preliminaries. 
+- (vs. Computer) is definitely scrapped due to some lacking preliminaries. 
