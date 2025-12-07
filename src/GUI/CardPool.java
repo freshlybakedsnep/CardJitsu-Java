@@ -38,7 +38,7 @@ public class CardPool{
     private final Deck discardColorAll = new Deck("Discard Random Color (All)", "Removes all cards of a certain color from the opponent's hand");
 
     int totalPower;
-    double normalCardRate = 0.4;
+    double normalCardRate = 0.9;
     boolean pcEnabled = true;
 
     private void initializeCards(Card base, int start, int end, Deck... decks){
@@ -139,7 +139,7 @@ public class CardPool{
         return normal;
     }
 
-    void updateTotalPower(){
+    public void updateTotalPower(){
         totalPower = 0;
         for(Deck deck : cards){
             if(deck.isActive){

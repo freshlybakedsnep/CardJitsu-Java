@@ -178,6 +178,8 @@ public class Player{
 
     public void initialize(){
         drawHand();
+        showHand(false);
+        startButton.setVisible(false);
         powerEffect.setIcon(null);
         cardPreview.cardContainer.setVisible(false);
         cardPreview.enable();

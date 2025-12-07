@@ -40,7 +40,6 @@ public class PlayerField{
                     name.setForeground(Color.BLACK);
                 nameArea.add(name);
 
-
             JLayeredPane pane = new JLayeredPane();
                 pane.setPreferredSize(new Dimension(420, 200));
                 JPanel cardsArea = new JPanel();
@@ -67,8 +66,10 @@ public class PlayerField{
                     startBox.setBounds(0,0,410, 88);
                     startBox.setOpaque(false);
                         start = new JButton("Start Turn");
+                        start.setFont(Assets.basic.deriveFont(Font.PLAIN, 16));
                         start.setAlignmentX(0.5f);
                         start.setAlignmentY(0.5f);
+                        start.setFocusable(false);
                     startBox.add(start);
 
             pane.add(cards, Integer.valueOf(0));
@@ -104,7 +105,10 @@ public class PlayerField{
             previewBox.add(preview);
 
             lock = new JButton("Lock Card");
-            lock.setMaximumSize(new Dimension(120, 30));
+            lock.setFont(Assets.basic.deriveFont(Font.PLAIN, 16));
+            lock.setFocusable(false);
+            lock.setPreferredSize(new Dimension(100, 30));
+            lock.setMaximumSize(new Dimension(100, 30));
 
         if(orientation.getAlignment() == FlowLayout.LEFT){
             previewGroup.setAlignmentX(Component.RIGHT_ALIGNMENT);

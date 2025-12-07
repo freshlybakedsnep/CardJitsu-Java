@@ -6,82 +6,110 @@ import static GUI.Assets.getImage;
 
 public class MainWindow {
     private final JFrame window;
-    private final JPanel settings;
+    private final Settings settings;
 
     // holds all our scenes
     CardLayout scenes = new CardLayout();
     JPanel mainPanel = new JPanel(scenes);
 
-    JPanel menuWrapper = new JPanel(new GridBagLayout());
+    JLayeredPane titleScreen = new JLayeredPane();
+        JPanel titleMenu = new JPanel();
+        JPanel titleTabs = new JPanel();
+        CardLayout tabs = new CardLayout();
+            JPanel tabHolder = new JPanel(tabs);
 
-    JLayeredPane menuScreens = new JLayeredPane();
-    JPanel titleScreen = new JPanel();
 
     GameplayWindow game = new GameplayWindow();
 
     public MainWindow(){
-        menuWrapper.setPreferredSize(new Dimension(1280, 720));
-        GridBagConstraints gbc = new GridBagConstraints();
-        gbc.gridx = 0;
-        gbc.gridy = 0;
-        gbc.anchor = GridBagConstraints.CENTER;
-        menuWrapper.add(menuScreens, gbc);
-
         window = new JFrame();
-        settings = (new Settings(game.deck)).pane;
+        settings = new Settings(game.deck);
     }
 
     public void initialize(){
-        window.setResizable(false);
-        window.setTitle("CardJitsu Java");
-        window.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        window.setSize(1280, 720);
-        window.setLocationRelativeTo(null);
-        window.add(mainPanel);
+        // window specifications
+        {
+            window.setResizable(false);
+            window.setTitle("CardJitsu Java");
+            window.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+            window.setSize(1280, 720);
+            window.setLocationRelativeTo(null);
+            window.add(mainPanel);
+        }
 
-        menuScreens.setSize(1280, 720);
-
+        // buttons
         JButton newGame = new JButton("New Game");
-        newGame.addActionListener(e -> {
-            scenes.show(mainPanel, "game");
-            window.revalidate();
-            game.startGame();
-        });
-        lameButton(newGame);
+            newGame.addActionListener(e -> {
+                scenes.show(mainPanel, "game");
+                window.revalidate();
+                game.startGame();
+            });
+            lameButton(newGame);
 
         JButton continueGame = new JButton("Continue Game");
-        lameButton(continueGame);
-        continueGame.setEnabled(false);
+            continueGame.addActionListener(e -> scenes.show(mainPanel, "game"));
+            lameButton(continueGame);
+            continueGame.setEnabled(false);
+
+        // return to main menu
+        game.quit.addActionListener(e -> {
+            scenes.show(mainPanel, "main");
+            continueGame.setEnabled(game.eventHandler.onGoing);
+        });
+        // save settings
+        settings.saveBtn.addActionListener(e -> {
+            tabs.show(tabHolder, "none");
+            continueGame.setEnabled(false);
+        });
 
         JButton rules = new JButton("How to play");
         lameButton(rules);
 
         JButton settingsBtn = new JButton("Settings");
-        settingsBtn.addActionListener(e-> settings.setVisible(true));
+        settingsBtn.addActionListener(e-> tabs.show(tabHolder, "settings"));
         lameButton(settingsBtn);
 
-        titleScreen.setLayout(new BoxLayout(titleScreen, BoxLayout.Y_AXIS));
-        titleScreen.setSize(1280, 720);
+        // title menu contents
+        {
+            titleMenu.setSize(1280, 720);
+            titleMenu.setLayout(new GridBagLayout());
+            GridBagConstraints gbc = new GridBagConstraints();
+            gbc.gridx = gbc.gridy = 0;
+            gbc.anchor = GridBagConstraints.CENTER;
+            gbc.insets = new Insets(5, 5, 5, 5);
 
-        JLabel logo = new JLabel(new ImageIcon(getImage("logo", 600, 290)));
-        logo.setAlignmentX(Component.CENTER_ALIGNMENT);
+            JLabel logo = new JLabel(new ImageIcon(getImage("logo", 600, 290)));
+            titleMenu.add(logo, gbc);
+            gbc.gridy++;
+            titleMenu.add(newGame, gbc);
+            gbc.gridy++;
+            titleMenu.add(continueGame, gbc);
+            gbc.gridy++;
+            titleMenu.add(rules, gbc);
+            gbc.gridy++;
+            titleMenu.add(settingsBtn, gbc);
+        }
 
-        titleScreen.add(Box.createVerticalStrut(50));
-        titleScreen.add(logo);
-        titleScreen.add(Box.createVerticalStrut(15));
-        titleScreen.add(newGame);
-        titleScreen.add(Box.createVerticalStrut(15));
-        titleScreen.add(continueGame);
-        titleScreen.add(Box.createVerticalStrut(15));
-        titleScreen.add(rules);
-        titleScreen.add(Box.createVerticalStrut(15));
-        titleScreen.add(settingsBtn);
+        titleTabs.setSize(1280, 720);
+        titleTabs.setLayout(new GridBagLayout());
+            GridBagConstraints gbc = new GridBagConstraints();
+            gbc.gridx = gbc.gridy = 0;  gbc.anchor = GridBagConstraints.CENTER;
+        titleTabs.add(tabHolder, gbc);
+        titleTabs.setOpaque(false);
 
-        menuScreens.add(titleScreen, Integer.valueOf(0));
-        menuScreens.add(settings, Integer.valueOf(1));
+        JPanel blank = new JPanel();
+        blank.setOpaque(false);
 
-        mainPanel.add(menuScreens, "main");
+        tabHolder.add(blank, "none");
+        tabHolder.add(settings.pane, "settings");
+        tabHolder.setOpaque(false);
+
+        titleScreen.add(titleMenu, Integer.valueOf(0));
+        titleScreen.add(titleTabs, Integer.valueOf(1));
+
+        mainPanel.add(titleScreen, "main");
         mainPanel.add(game.screens, "game");
+
 
         window.setVisible(true);
     }

@@ -8,10 +8,12 @@ import java.util.*;
 public class EventHandler{
     ArrayList<Player> rotation = new ArrayList<>();
     private Player p1, p2;
-    JButton showCardButton, nextRoundButton, restartButton;
+    JButton showCardButton, continueRoundButton, restartButton;
     JLabel power, message;
     JLabel[] scoreCard;
     JPanel winningCards;
+
+    boolean onGoing = false;
 
     PowerCard powerCard;
 
@@ -21,9 +23,9 @@ public class EventHandler{
         randomizeOrder();
     }
 
-    public void setLinks(JButton show, JButton next, JButton restart, JLabel power, JLabel message, JLabel[] scoreCard, JPanel winningCards){
+    public void setLinks(JButton show, JButton cont, JButton restart, JLabel power, JLabel message, JLabel[] scoreCard, JPanel winningCards){
         this.showCardButton = show;
-        this.nextRoundButton = next;
+        this.continueRoundButton = cont;
         this.restartButton = restart;
 
         this.winningCards = winningCards;
@@ -33,9 +35,9 @@ public class EventHandler{
 
         winningCards.setVisible(false);
         show.addActionListener(e -> postGame());
-        next.addActionListener(e -> {
+        cont.addActionListener(e -> {
             preGame();
-            next.setVisible(false);
+            cont.setVisible(false);
         });
         restart.addActionListener(e -> newGame());
     }
@@ -75,6 +77,7 @@ public class EventHandler{
             enterPhase(Phase.BEGIN);
             rotateTurn();
         }else{
+            onGoing = false;
             message.setVisible(true);
             winningCards.setVisible(true);
             restartButton.setVisible(true);
@@ -90,8 +93,7 @@ public class EventHandler{
         p2.cardPreview.flipCard(p2.canPlay);
 
         compareCards();
-
-        nextRoundButton.setVisible(true);
+        continueRoundButton.setVisible(true);
     }
 
     private void compareCards(){
@@ -183,7 +185,10 @@ public class EventHandler{
         }
     }
 
-    private void newGame(){
+    public void newGame(){
+        onGoing = true;
+        continueRoundButton.setVisible(false);
+        showCardButton.setVisible(false);
         restartButton.setVisible(false);
         message.setVisible(false);
         winningCards.setVisible(false);
