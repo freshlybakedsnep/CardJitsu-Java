@@ -55,5 +55,5 @@ The base game has been finished and is running with the intended functionalities
   - Added buttons for other functions:
     - New Game: starts a new game (resets if a game was in progress prior)
     - Continue Game: resumes a game that was in progress prior (a rather bad implementation of a save state lol).
-    - How to Play: shows a panel of rules for the game.
+    - How to Play: shows a panel of rules for the game (not functioning as of now).
     - Settings: shows the Settings pane
