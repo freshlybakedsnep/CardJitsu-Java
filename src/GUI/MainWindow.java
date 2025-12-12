@@ -2,12 +2,13 @@ package GUI;
 
 import javax.swing.*;
 import java.awt.*;
-import static GUI.Assets.getImage;
+
+import static GUI.UIManager.*;
 
 public class MainWindow {
     private final JFrame window;
     private final Settings settings;
-    private final Instructions instructions;
+    private final Tutorial instructions;
 
     // holds all our scenes
     CardLayout scenes = new CardLayout();
@@ -25,14 +26,14 @@ public class MainWindow {
     public MainWindow(){
         window = new JFrame();
         settings = new Settings(game.deck);
-        instructions = new Instructions();
+        instructions = new Tutorial();
     }
 
     public void initialize(){
         // window specifications
         {
             window.setResizable(false);
-            window.setTitle("CardJitsu Java");
+            window.setTitle("Console Java");
             window.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
             window.setSize(1280, 720);
             window.setLocationRelativeTo(null);
@@ -40,41 +41,42 @@ public class MainWindow {
         }
 
         // buttons
-        JButton newGame = new JButton("New Game");
-            newGame.addActionListener(e -> {
+        JButton buttonStart = new JButton("New Game");
+            buttonStart.addActionListener(e -> {
                 scenes.show(mainPanel, "game");
                 window.revalidate();
                 game.startGame();
             });
-            lameButton(newGame);
 
-        JButton continueGame = new JButton("Continue Game");
-            continueGame.addActionListener(e -> scenes.show(mainPanel, "game"));
-            lameButton(continueGame);
-            continueGame.setEnabled(false);
+        JButton buttonContinue = new JButton("Continue");
+            buttonContinue.addActionListener(e -> scenes.show(mainPanel, "game"));
+            buttonContinue.setEnabled(false);
 
-        // return to main menu
-        game.quit.addActionListener(e -> {
-            scenes.show(mainPanel, "main");
-            continueGame.setEnabled(game.eventHandler.onGoing);
-        });
-
-        JButton rules = new JButton("How to play");
-        lameButton(rules);
-        rules.addActionListener(e -> {
+        JButton buttonTutorial = new JButton("Tutorial");
+        buttonTutorial.addActionListener(e -> {
             instructions.update(0);
             tabs.show(tabHolder, "rules");
         });
-        instructions.close.addActionListener(e -> tabs.show(tabHolder, "none"));
+        instructions.buttonExitTutorial.addActionListener(e -> tabs.show(tabHolder, "none"));
 
-        JButton settingsBtn = new JButton("Settings");
-        settingsBtn.addActionListener(e-> tabs.show(tabHolder, "settings"));
-        lameButton(settingsBtn);
-        // save settings
-        settings.saveBtn.addActionListener(e -> {
-            tabs.show(tabHolder, "none");
-            continueGame.setEnabled(false);
+        JButton buttonSettings = new JButton("Settings");
+            buttonSettings.addActionListener(e-> tabs.show(tabHolder, "settings"));
+
+        styleButton(UIManager.basic, 24, buttonStart, buttonContinue, buttonTutorial, buttonSettings);
+        resizeButton(new Dimension(120, 50), buttonStart, buttonContinue, buttonTutorial, buttonSettings);
+
+        // return to main menu
+        game.buttonToTitle.addActionListener(e -> {
+            scenes.show(mainPanel, "main");
+            buttonContinue.setEnabled(game.eventHandler.onGoing);
         });
+
+        // save settings
+        settings.buttonSave.addActionListener(e -> {
+            tabs.show(tabHolder, "none");
+            buttonContinue.setEnabled(false);
+        });
+
         // title menu contents
         {
             titleMenu.setSize(1280, 720);
@@ -87,13 +89,13 @@ public class MainWindow {
             JLabel logo = new JLabel(new ImageIcon(getImage("logo", 600, 290)));
             titleMenu.add(logo, gbc);
             gbc.gridy++;
-            titleMenu.add(newGame, gbc);
+            titleMenu.add(buttonStart, gbc);
             gbc.gridy++;
-            titleMenu.add(continueGame, gbc);
+            titleMenu.add(buttonContinue, gbc);
             gbc.gridy++;
-            titleMenu.add(rules, gbc);
+            titleMenu.add(buttonTutorial, gbc);
             gbc.gridy++;
-            titleMenu.add(settingsBtn, gbc);
+            titleMenu.add(buttonSettings, gbc);
         }
 
         titleTabs.setSize(1280, 720);
@@ -107,7 +109,7 @@ public class MainWindow {
         blank.setOpaque(false);
 
         tabHolder.add(blank, "none");
-        tabHolder.add(settings.pane, "settings");
+        tabHolder.add(settings.window, "settings");
         tabHolder.add(instructions.pane, "rules");
         tabHolder.setOpaque(false);
 
@@ -117,16 +119,7 @@ public class MainWindow {
         mainPanel.add(titleScreen, "main");
         mainPanel.add(game.screens, "game");
 
-
         window.setVisible(true);
     }
 
-    private void lameButton(AbstractButton btn){
-        btn.setFont(Assets.basic.deriveFont(Font.PLAIN, 24));
-        btn.setFocusable(false);
-        btn.setFocusPainted(false);
-        btn.setAlignmentX(Component.CENTER_ALIGNMENT);
-        btn.setMaximumSize(new Dimension(160, 50));
-        btn.setPreferredSize(new Dimension(160, 50));
-    }
 }

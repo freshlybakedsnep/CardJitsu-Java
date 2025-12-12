@@ -2,8 +2,8 @@ package GUI;
 
 import javax.swing.*;
 
-import static GUI.Assets.getImage;
-import static GUI.Assets.getKey;
+import static GUI.UIManager.getImage;
+import static GUI.UIManager.getKey;
 
 public class NumberChange extends Card implements PowerCard{
     String msg = "Lower numbers score higher next turn.";

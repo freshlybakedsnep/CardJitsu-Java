@@ -1,8 +1,9 @@
 package GUI;
 
-import static GUI.Assets.getImage;
 import javax.swing.*;
 import java.awt.*;
+
+import static GUI.UIManager.*;
 
 public class GameplayWindow {
 
@@ -17,7 +18,7 @@ public class GameplayWindow {
     JPanel cardsPane = new JPanel(new BorderLayout(0,0));
     JPanel scorePane = new JPanel(new BorderLayout(0,0));
 
-    JButton quit;
+    JButton buttonToTitle;
     CardPool deck = new CardPool();
 
     public GameplayWindow(){
@@ -42,13 +43,13 @@ public class GameplayWindow {
         scorePane.add(left.scorer, BorderLayout.WEST);
         scorePane.add(right.scorer, BorderLayout.EAST);
 
-        createUIItems();
+        createUiItems();
 
         playerL = new Player("Player 1", left, deck, eventHandler);
         playerR = new Player("Player 2", right, deck, eventHandler);
     }
 
-    private void createUIItems(){
+    private void createUiItems(){
         uiPane.setLayout(new BorderLayout());
         uiPane.setOpaque(false);
 
@@ -56,10 +57,9 @@ public class GameplayWindow {
         upperPanel.setLayout(new BoxLayout(upperPanel, BoxLayout.Y_AXIS));
         upperPanel.setOpaque(false);
 
-            quit = new JButton("Return to Title Screen");
-                lameButton(quit);
-                quit.setAlignmentX(Component.CENTER_ALIGNMENT);
-                quit.setVisible(true);
+            buttonToTitle = new JButton("Back");
+                buttonToTitle.setAlignmentX(Component.CENTER_ALIGNMENT);
+                buttonToTitle.setVisible(true);
 
             JLabel powerEffectSymbol = new JLabel();
                 powerEffectSymbol.setMaximumSize(new Dimension(65, 156));
@@ -67,7 +67,7 @@ public class GameplayWindow {
                 powerEffectSymbol.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         upperPanel.add(Box.createVerticalStrut(5));
-        upperPanel.add(quit);
+        upperPanel.add(buttonToTitle);
         upperPanel.add(powerEffectSymbol);
 
         JPanel centerPanel = new JPanel(new GridBagLayout());
@@ -75,7 +75,7 @@ public class GameplayWindow {
                 GridBagConstraints gbc = new GridBagConstraints();
 
             JLabel message = new JLabel();
-                message.setFont(Assets.styled.deriveFont(Font.PLAIN, 64));
+                message.setFont(UIManager.styled.deriveFont(Font.PLAIN, 64));
                 message.setOpaque(false);
                 message.setVisible(false);
                 gbc.gridx = 0;
@@ -97,37 +97,33 @@ public class GameplayWindow {
 
         centerPanel.add(Box.createVerticalStrut(5));
 
-            JButton show = new JButton("Show Match Results");
-                show.setIcon(new ImageIcon(getImage("deck", 120, 91)));
-                show.setVerticalTextPosition(SwingConstants.BOTTOM);
-                show.setHorizontalTextPosition(SwingConstants.CENTER);
-                lameButton(show);
+            JButton buttonShowCards = new JButton("Show Cards");
+                styleButton(UIManager.fun, 24, buttonShowCards);
+                buttonShowCards.setIcon(new ImageIcon(getImage("deck", 120, 91)));
+                buttonShowCards.setVisible(false);
 
-            JButton continueRoundBtn = new JButton("Continue");
-                lameButton(continueRoundBtn);
+            JButton buttonNextRound = new JButton("Continue");
+                buttonNextRound.setVisible(false);
 
-        centerPanel.add(continueRoundBtn);
-        centerPanel.add(show, gbc);
+        centerPanel.add(buttonNextRound);
+        centerPanel.add(buttonShowCards, gbc);
 
-            JButton newGameBtn = new JButton("Play Again");
-                lameButton(newGameBtn);
+            JButton buttonPlayAgain = new JButton("Play Again");
+                buttonPlayAgain.setVisible(false);
             gbc.gridy = 2;
 
         centerPanel.add(Box.createVerticalStrut(5));
-        centerPanel.add(newGameBtn, gbc);
+        centerPanel.add(buttonPlayAgain, gbc);
 
         uiPane.add(centerPanel, BorderLayout.CENTER);
         uiPane.add(upperPanel, BorderLayout.NORTH);
 
         // Link the created components to the eventHandler
-        eventHandler.setLinks(show, continueRoundBtn, newGameBtn, powerEffectSymbol, message, scoreCard, winningCards);
-    }
-
-    private void lameButton(AbstractButton btn){
-        btn.setFont(Assets.basic.deriveFont(Font.PLAIN, 32));
-        btn.setFocusable(false);
-        btn.setFocusPainted(false);
-        btn.setVisible(false);
+        eventHandler.setButtons(buttonShowCards, buttonNextRound, buttonPlayAgain);
+        eventHandler.setLinks(powerEffectSymbol, message, scoreCard, winningCards);
+        styleButton(UIManager.basic, 24, buttonNextRound, buttonPlayAgain, buttonToTitle);
+        resizeButton(new Dimension(80, 40), buttonToTitle);
+        resizeButton(new Dimension(120, 40), buttonNextRound, buttonPlayAgain);
     }
 
     public void startGame(){

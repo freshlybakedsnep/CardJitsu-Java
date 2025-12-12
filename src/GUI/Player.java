@@ -5,8 +5,8 @@ import java.awt.*;
 import java.awt.event.ItemEvent;
 import java.util.*;
 
-import static GUI.Assets.getImage;
-import static GUI.Assets.hex;
+import static GUI.UIManager.getImage;
+import static GUI.UIManager.hex;
 
 public class Player{
     static class ScoreTracker {
@@ -74,7 +74,7 @@ public class Player{
             });
 
 
-        powerEffect = this.field.powerEffect;
+        powerEffect = this.field.pcIndicator;
         inflicted = this.field.inflicted;       // for blocker symbol
 
         for(int x=0; x<hand.length; x++){

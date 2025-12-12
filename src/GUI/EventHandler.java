@@ -1,6 +1,6 @@
 package GUI;
-import static GUI.Assets.getImage;
-import static GUI.Assets.getKey;
+import static GUI.UIManager.getImage;
+import static GUI.UIManager.getKey;
 
 import javax.swing.*;
 import java.util.*;
@@ -23,17 +23,20 @@ public class EventHandler{
         randomizeOrder();
     }
 
-    public void setLinks(JButton show, JButton cont, JButton restart, JLabel power, JLabel message, JLabel[] scoreCard, JPanel winningCards){
-        this.showCardButton = show;
-        this.continueRoundButton = cont;
-        this.restartButton = restart;
-
+    public void setLinks(JLabel power, JLabel message, JLabel[] scoreCard, JPanel winningCards){
         this.winningCards = winningCards;
         this.scoreCard = scoreCard;
         this.power = power;
         this.message = message;
 
         winningCards.setVisible(false);
+    }
+
+    public void setButtons(JButton show, JButton cont, JButton restart){
+        this.showCardButton = show;
+        this.continueRoundButton = cont;
+        this.restartButton = restart;
+
         show.addActionListener(e -> postGame());
         cont.addActionListener(e -> {
             preGame();

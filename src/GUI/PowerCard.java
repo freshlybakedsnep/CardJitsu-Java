@@ -3,8 +3,8 @@ package GUI;
 import javax.swing.*;
 import java.util.*;
 
-import static GUI.Assets.getImage;
-import static GUI.Assets.getKey;
+import static GUI.UIManager.getImage;
+import static GUI.UIManager.getKey;
 
 public interface PowerCard {
     String getCardHint();

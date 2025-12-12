@@ -3,9 +3,9 @@ package GUI;
 import javax.swing.*;
 import java.awt.*;
 
-import static GUI.Assets.hex;
-import static GUI.Assets.getImage;
-import static GUI.Assets.getKey;
+import static GUI.UIManager.hex;
+import static GUI.UIManager.getImage;
+import static GUI.UIManager.getKey;
 
 public class InteractiveCard {
     // basically stores the card it is supposed to display
@@ -44,7 +44,7 @@ public class InteractiveCard {
         cardContainer.setOpaque(false);
 
         // creating the cardBack display
-        JLabel cardBack = new JLabel(new ImageIcon(Assets.getImage("cardBack", width, height)));
+        JLabel cardBack = new JLabel(new ImageIcon(UIManager.getImage("cardBack", width, height)));
 
         // JLayeredPane to for layering each component
         JLayeredPane cardFront = new JLayeredPane();
@@ -61,7 +61,7 @@ public class InteractiveCard {
         foreground = new JLabel();
         foreground.setOpaque(true);
         foreground.setBounds((int)(Math.pow(2, mult)-1),(int)(Math.pow(2, mult)-2), typeIcon, font+ typeIcon +4);
-        foreground.setFont((Assets.basic.deriveFont(Font.PLAIN, font)));
+        foreground.setFont((UIManager.basic.deriveFont(Font.PLAIN, font)));
         foreground.setVerticalTextPosition(SwingConstants.BOTTOM);
         foreground.setHorizontalTextPosition(SwingConstants.CENTER);
         foreground.setHorizontalAlignment(SwingConstants.LEFT);
