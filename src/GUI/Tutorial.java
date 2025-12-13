@@ -5,12 +5,12 @@ import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
-import static GUI.UIManager.resizeButton;
-import static GUI.UIManager.styleButton;
+import static GUI.AssetManager.resizeButton;
+import static GUI.AssetManager.styleButton;
 
 public class Tutorial {
 
-    JPanel pane = new JPanel(new GridBagLayout());
+    JPanel pane = new AssetManager.CustomWindow(new Dimension(1000, 700));
     int curr = 0;
 
     JLabel ind = new JLabel();
@@ -46,7 +46,8 @@ public class Tutorial {
         });
 
         buttonExitTutorial.setFocusable(false);
-        styleButton(UIManager.fun, 12, buttonExitTutorial);
+        styleButton(AssetManager.fun, 24, buttonExitTutorial);
+        resizeButton(new Dimension(40, 40), buttonExitTutorial);
 
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.gridx = gbc.gridy = 0; gbc.anchor = GridBagConstraints.CENTER;
@@ -68,7 +69,7 @@ public class Tutorial {
 
         gbc.gridy = 0;
         JPanel navigation = new JPanel(new GridBagLayout());
-        gbc.anchor = GridBagConstraints.NORTHWEST;
+        gbc.anchor = GridBagConstraints.NORTHEAST;
         pane.add(buttonExitTutorial, gbc); gbc.gridy++;
             navigation.setOpaque(false);
             prev = new JButton("<");
@@ -78,6 +79,8 @@ public class Tutorial {
         navigation.add(prev, gbc);  gbc.gridx++;
 
             stylized(ind);
+            ind.setPreferredSize(new Dimension(60, 20));
+            ind.setHorizontalAlignment(SwingConstants.CENTER);
         navigation.add(ind, gbc);   gbc.gridx++;
 
             next = new JButton(">");
@@ -85,8 +88,8 @@ public class Tutorial {
                 next.addActionListener(e -> update(Math.min(++curr, haiku.length)));
         navigation.add(next, gbc);
 
-        styleButton(UIManager.basic, 12, prev, next);
-        resizeButton(new Dimension(20, 20));
+        styleButton(AssetManager.basic, 24, prev, next);
+        resizeButton(new Dimension(40, 40), prev, next);
 
         gbc.gridx = 0; gbc.gridy = 1; gbc.anchor = GridBagConstraints.NORTH;
         pane.add(navigation, gbc);
@@ -104,7 +107,8 @@ public class Tutorial {
     }
 
     private void stylized(JLabel txt){
-        txt.setFont(UIManager.basic.deriveFont(Font.PLAIN, 24));
+        txt.setFont(AssetManager.basic.deriveFont(Font.PLAIN, 24));
+        txt.setHorizontalTextPosition(SwingConstants.CENTER);
         txt.setOpaque(false);
     }
 

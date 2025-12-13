@@ -5,8 +5,8 @@ import java.awt.*;
 import java.awt.event.ItemEvent;
 import java.util.*;
 
-import static GUI.UIManager.getImage;
-import static GUI.UIManager.hex;
+import static GUI.AssetManager.getImage;
+import static GUI.AssetManager.hex;
 
 public class Player{
     static class ScoreTracker {
@@ -27,7 +27,7 @@ public class Player{
             sc.setPreferredSize(new Dimension(75,75));
             sc.setBackground(hex(card.getColor()));
             sc.setOpaque(true);
-            sc.setIcon(new ImageIcon (getImage(Card.types[card.getType()], 65, 65)));
+            sc.setIcon((getImage(Card.types[card.getType()], 65, 65)));
             sc.setBorder(BorderFactory.createMatteBorder(5,5,5,5, Color.white));
         }
     }

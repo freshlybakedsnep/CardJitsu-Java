@@ -1,6 +1,6 @@
 package GUI;
-import static GUI.UIManager.getImage;
-import static GUI.UIManager.getKey;
+import static GUI.AssetManager.getImage;
+import static GUI.AssetManager.getKey;
 
 import javax.swing.*;
 import java.util.*;
@@ -59,7 +59,7 @@ public class EventHandler{
             if(p1.isAffected) powerCard.triggerEffect(p1, phase);
             if(p2.isAffected) powerCard.triggerEffect(p2, phase);
             if(!(powerCard instanceof Discards || powerCard instanceof Blockers) && phase == Phase.BEGIN) {
-                power.setIcon(new ImageIcon(getImage(getKey(powerCard), 90, 90)));
+                power.setIcon((getImage(getKey(powerCard), 90, 90)));
             }
             power.setToolTipText(powerCard.getCardHint());
         }
@@ -124,16 +124,16 @@ public class EventHandler{
             boolean r = (powerCard instanceof NumberChange n && n.shift == 0);
 
             if(!loser.canPlay){
-                if(r) winner.powerEffect.setIcon(new ImageIcon (getImage(getKey(powerCard), 90, 90)));
+                if(r) winner.powerEffect.setIcon((getImage(getKey(powerCard), 90, 90)));
                 setPowerCard(winner, loser);
             }else{
                 switch(compareNumber(p1.playedCard.getNumber(), p2.playedCard.getNumber())){
                     case 1 -> {
-                        if(r) p1.powerEffect.setIcon(new ImageIcon (getImage(getKey(powerCard), 90, 90)));
+                        if(r) p1.powerEffect.setIcon((getImage(getKey(powerCard), 90, 90)));
                         setPowerCard(p1, p2);
                     }
                     case -1 -> {
-                        if(r) p2.powerEffect.setIcon(new ImageIcon (getImage(getKey(powerCard), 90, 90)));
+                        if(r) p2.powerEffect.setIcon((getImage(getKey(powerCard), 90, 90)));
                         setPowerCard(p2, p1);
                     }
                     case 0 -> powerCard = null;

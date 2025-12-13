@@ -3,9 +3,9 @@ package GUI;
 import javax.swing.*;
 import java.awt.*;
 
-import static GUI.UIManager.hex;
-import static GUI.UIManager.getImage;
-import static GUI.UIManager.getKey;
+import static GUI.AssetManager.hex;
+import static GUI.AssetManager.getImage;
+import static GUI.AssetManager.getKey;
 
 public class InteractiveCard {
     // basically stores the card it is supposed to display
@@ -44,7 +44,7 @@ public class InteractiveCard {
         cardContainer.setOpaque(false);
 
         // creating the cardBack display
-        JLabel cardBack = new JLabel(new ImageIcon(UIManager.getImage("cardBack", width, height)));
+        JLabel cardBack = new JLabel((AssetManager.getImage("cardBack", width, height)));
 
         // JLayeredPane to for layering each component
         JLayeredPane cardFront = new JLayeredPane();
@@ -61,7 +61,7 @@ public class InteractiveCard {
         foreground = new JLabel();
         foreground.setOpaque(true);
         foreground.setBounds((int)(Math.pow(2, mult)-1),(int)(Math.pow(2, mult)-2), typeIcon, font+ typeIcon +4);
-        foreground.setFont((UIManager.basic.deriveFont(Font.PLAIN, font)));
+        foreground.setFont((AssetManager.basic.deriveFont(Font.PLAIN, font)));
         foreground.setVerticalTextPosition(SwingConstants.BOTTOM);
         foreground.setHorizontalTextPosition(SwingConstants.CENTER);
         foreground.setHorizontalAlignment(SwingConstants.LEFT);
@@ -101,13 +101,13 @@ public class InteractiveCard {
         // changing the display's border color and adding the PowerCard information
         background.setBorder(BorderFactory.createMatteBorder(margin, margin, margin, margin,
                 hex(card.getColor())));
-        background.setIcon(new ImageIcon(getImage(getKey(card), powIcon, powIcon)));
+        background.setIcon((getImage(getKey(card), powIcon, powIcon)));
 
         // changing the displayed type and number (and color)
         foreground.setBackground(hex(card.getColor()));
         foreground.setText(Integer.toString(card.getNumber()));
 
-        foreground.setIcon(new ImageIcon(getImage(Card.types[card.getType()], typeIcon, typeIcon)));
+        foreground.setIcon((getImage(Card.types[card.getType()], typeIcon, typeIcon)));
 
     }
 
@@ -167,6 +167,5 @@ public class InteractiveCard {
         }else{
             sides.show(cardContainer, "back");
         }
-        cardContainer.repaint();
     }
 }

@@ -15,27 +15,28 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-public class UIManager {
-    private static final Map<String, BufferedImage> IMAGES = new HashMap<>();
+public class AssetManager {
+    private static final Map<String, BufferedImage> RAW_IMG = new HashMap<>();
+    private static final Map<String, ImageIcon> GEN_IMG = new HashMap<>();
     public static Font styled, basic, fun;
 
     static {
         try {
-            InputStream is = UIManager.class.getResourceAsStream("/assets/A.C.M.E. Explosive.ttf");
+            InputStream is = AssetManager.class.getResourceAsStream("/assets/A.C.M.E. Explosive.ttf");
             assert is != null;
             fun = Font.createFont(Font.TRUETYPE_FONT, is);
         } catch (FontFormatException | IOException e) {
             throw new RuntimeException(e);
         }
         try {
-            InputStream is = UIManager.class.getResourceAsStream("/assets/burbankbigcondensed_bold.otf");
+            InputStream is = AssetManager.class.getResourceAsStream("/assets/burbankbigcondensed_bold.otf");
             assert is != null;
             basic = Font.createFont(Font.TRUETYPE_FONT, is);
         } catch (FontFormatException | IOException e) {
             throw new RuntimeException(e);
         }
         try {
-            InputStream is = UIManager.class.getResourceAsStream("/assets/candombe.ttf");
+            InputStream is = AssetManager.class.getResourceAsStream("/assets/candombe.ttf");
             assert is != null;
             styled = Font.createFont(Font.TRUETYPE_FONT, is);
         } catch (FontFormatException | IOException e) {
@@ -85,25 +86,33 @@ public class UIManager {
 
     private static void fetch(String item, String path){
         try{
-            IMAGES.put(item, ImageIO.read(Objects.requireNonNull(UIManager.class.getResource(path))));
+            RAW_IMG.put(item, ImageIO.read(Objects.requireNonNull(AssetManager.class.getResource(path))));
         } catch (IOException e){
             throw new RuntimeException();
         }
     }
 
-    public static BufferedImage getImage(String key, int maxW, int maxH){
-        BufferedImage src = IMAGES.get(key);
+    public static ImageIcon getImage(String key, int maxW, int maxH){
 
-        if(src == null) src = IMAGES.get("null");
+        String cacheKey = key + maxW + 'x' + maxH;
+        ImageIcon cached = GEN_IMG.get(cacheKey);
+        if (cached != null){
+            return cached;
+        }
 
+        BufferedImage src = RAW_IMG.getOrDefault(key, RAW_IMG.get("null"));
+        BufferedImage scaled = scaleImage(src, maxW, maxH);
+        ImageIcon icon = new ImageIcon(scaled);
+
+        GEN_IMG.put(cacheKey, icon);
+        return icon;
+    }
+
+    private static BufferedImage scaleImage(BufferedImage src, int maxW, int maxH){
         int currW = src.getWidth();
         int currH = src.getHeight();
 
-        double wRatio = maxW / (double) currW;
-        double hRatio = maxH / (double) currH;
-
-        double scale = Math.min(wRatio, hRatio);
-
+        double scale = Math.min(maxW / (double) currW, maxH / (double) currH);
         int targetW = (int)(src.getWidth() * scale);
         int targetH = (int)(src.getHeight() * scale);
 
@@ -174,22 +183,35 @@ public class UIManager {
 
     public static void styleButton(Font font, int size, AbstractButton... buttons){
         for(AbstractButton button : buttons) {
-            styleButton(font, size, 2, button.getBackground(), button.getForeground(),button);
+            styleButton(font, size, 4, button.getBackground(), button.getForeground(),button);
         }
     }
 
     public static void styleButton(Font font, int size, Color bg, Color border, AbstractButton button){
-        styleButton(font, size, 2, bg, border, button);
+        styleButton(font, size, 4, bg, border, button);
     }
 
     public static void styleButton(Font font, int size, int thickness, Color bg, Color border, AbstractButton button){
+        int elevation = 4;
+
         button.setFont(font.deriveFont(Font.PLAIN, size));
         button.setHorizontalTextPosition(SwingConstants.CENTER);
         button.setVerticalTextPosition(SwingConstants.CENTER);
         button.setFocusable(false);
         button.setFocusPainted(false);
         button.setBorderPainted(false);
+        button.setMargin(new Insets(button.isEnabled()? 0 : elevation,0, button.isEnabled()? elevation: 0,0));
         button.setOpaque(false);
+        ButtonModel m = button.getModel();
+        button.addChangeListener(e -> {
+            if(button instanceof JToggleButton){
+                button.setText("ON");
+                if(!m.isSelected() ) button.setText("OFF");
+            }
+            if(!m.isEnabled() || m.isPressed()) button.setMargin(new Insets(elevation,0, 0,0));
+            else button.setMargin(new Insets(0,0, elevation,0));
+        });
+
         button.setUI(new BasicButtonUI(){
             @Override
             public void paint(Graphics g, JComponent c) {
@@ -198,7 +220,6 @@ public class UIManager {
 
                 ButtonModel m = button.getModel();
                 int cornerRadius = (int) (Math.min(button.getWidth(), button.getHeight()) * 0.4);
-                int elevation = 4;
 
                 Shape roundRect = new RoundRectangle2D.Float(0, 0, button.getWidth(), button.getHeight(), cornerRadius, cornerRadius);
                 g2.setClip(roundRect);
@@ -206,11 +227,9 @@ public class UIManager {
                 // picking color of the whole button
                 Color background = bg, borderColor = border;
                 if(button instanceof JToggleButton){
-                    button.setText("ON");
                     if (!m.isSelected()) {
                         background = new Color(251, 113, 0);
                         borderColor = background.darker();
-                        button.setText("OFF");
                     }
                 }
 
@@ -218,20 +237,18 @@ public class UIManager {
                 g2.setColor(background.darker());
                 g2.fillRoundRect(0, 0, button.getWidth(), button.getHeight(), cornerRadius, cornerRadius);
 
-                roundRect = new RoundRectangle2D.Float(0, 0, button.getWidth(), button.getHeight()-elevation, cornerRadius, cornerRadius);
+                roundRect = new RoundRectangle2D.Float(0, 0, button.getWidth(), button.getHeight()-2*elevation, cornerRadius, cornerRadius);
                 g2.setColor(background);
-                button.setMargin(new Insets(2,0, elevation,0));
 
                 // decide the color again
                 if(!m.isEnabled()) {
-                    background = Color.gray;
+                    background = Color.white.darker();
                     g2.setColor(background.darker());
                     g2.fill(roundRect);
 
                     roundRect = new RoundRectangle2D.Float(0, 2+elevation, button.getWidth(), button.getHeight(), cornerRadius, cornerRadius);
                     g2.setColor(background);
                     borderColor = Color.black;
-                    button.setMargin(new Insets(elevation,0, 0,0));
                 }
                 else if(m.isPressed()) {
                     g2.setColor(background.darker());
@@ -239,14 +256,12 @@ public class UIManager {
 
                     roundRect = new RoundRectangle2D.Float(0, elevation, button.getWidth(), button.getHeight(), cornerRadius, cornerRadius);
                     g2.setColor(background);
-                    button.setMargin(new Insets(elevation,0, 0,0));
                 }
                 else if(m.isRollover()) {
                     g2.setColor(background.brighter());
                 }
                 // filling the bright parts
                 g2.fill(roundRect);
-                g2.setClip(null);
 
                 // determining border position
                 roundRect = new RoundRectangle2D.Float(0, 0, button.getWidth(), button.getHeight(), cornerRadius, cornerRadius);
@@ -266,7 +281,6 @@ public class UIManager {
             button.setPreferredSize(size);
         }
     }
-
     public static class CustomWindow extends JPanel{
         public CustomWindow(Dimension d){
             setLayout(new GridBagLayout());
@@ -297,7 +311,4 @@ public class UIManager {
             });
         }
     }
-
-
-
 }

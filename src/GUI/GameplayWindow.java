@@ -3,7 +3,7 @@ package GUI;
 import javax.swing.*;
 import java.awt.*;
 
-import static GUI.UIManager.*;
+import static GUI.AssetManager.*;
 
 public class GameplayWindow {
 
@@ -58,7 +58,7 @@ public class GameplayWindow {
         upperPanel.setOpaque(false);
 
             buttonToTitle = new JButton("Back");
-                buttonToTitle.setAlignmentX(Component.CENTER_ALIGNMENT);
+                buttonToTitle.setAlignmentX(Component.RIGHT_ALIGNMENT);
                 buttonToTitle.setVisible(true);
 
             JLabel powerEffectSymbol = new JLabel();
@@ -75,7 +75,7 @@ public class GameplayWindow {
                 GridBagConstraints gbc = new GridBagConstraints();
 
             JLabel message = new JLabel();
-                message.setFont(UIManager.styled.deriveFont(Font.PLAIN, 64));
+                message.setFont(AssetManager.styled.deriveFont(Font.PLAIN, 64));
                 message.setOpaque(false);
                 message.setVisible(false);
                 gbc.gridx = 0;
@@ -97,9 +97,12 @@ public class GameplayWindow {
 
         centerPanel.add(Box.createVerticalStrut(5));
 
-            JButton buttonShowCards = new JButton("Show Cards");
-                styleButton(UIManager.fun, 24, buttonShowCards);
-                buttonShowCards.setIcon(new ImageIcon(getImage("deck", 120, 91)));
+            JButton buttonShowCards = new JButton("Reveal");
+                styleButton(AssetManager.basic, 24, buttonShowCards);
+                resizeButton(new Dimension(150, 140), buttonShowCards);
+                buttonShowCards.setVerticalAlignment(SwingConstants.TOP);
+                buttonShowCards.setVerticalTextPosition(SwingConstants.BOTTOM);
+                buttonShowCards.setIcon((getImage("deck", 120, 91)));
                 buttonShowCards.setVisible(false);
 
             JButton buttonNextRound = new JButton("Continue");
@@ -121,7 +124,7 @@ public class GameplayWindow {
         // Link the created components to the eventHandler
         eventHandler.setButtons(buttonShowCards, buttonNextRound, buttonPlayAgain);
         eventHandler.setLinks(powerEffectSymbol, message, scoreCard, winningCards);
-        styleButton(UIManager.basic, 24, buttonNextRound, buttonPlayAgain, buttonToTitle);
+        styleButton(AssetManager.basic, 24, buttonNextRound, buttonPlayAgain, buttonToTitle);
         resizeButton(new Dimension(80, 40), buttonToTitle);
         resizeButton(new Dimension(120, 40), buttonNextRound, buttonPlayAgain);
     }

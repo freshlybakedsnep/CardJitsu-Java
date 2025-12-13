@@ -1,9 +1,7 @@
 package GUI;
 
-import javax.swing.*;
-
-import static GUI.UIManager.getImage;
-import static GUI.UIManager.getKey;
+import static GUI.AssetManager.getImage;
+import static GUI.AssetManager.getKey;
 
 public class NumberChange extends Card implements PowerCard{
     String msg = "Lower numbers score higher next turn.";
@@ -37,7 +35,7 @@ public class NumberChange extends Card implements PowerCard{
             recipient.powerEffect.setToolTipText("Lower card value scores higher.");
         }else{
             recipient.playedCard.setNumber(recipient.playedCard.getNumber() + shift);
-            recipient.powerEffect.setIcon(new ImageIcon(getImage(getKey(this), 65, 65)));
+            recipient.powerEffect.setIcon((getImage(getKey(this), 65, 65)));
             recipient.powerEffect.setToolTipText("Card value" + (shift>0? " increased": " decreased") + " by " + shift + ".");
         }
     }

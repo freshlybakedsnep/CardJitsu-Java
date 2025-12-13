@@ -3,7 +3,7 @@ package GUI;
 import javax.swing.*;
 import java.awt.*;
 
-import static GUI.UIManager.*;
+import static GUI.AssetManager.*;
 
 public class MainWindow {
     private final JFrame window;
@@ -62,7 +62,7 @@ public class MainWindow {
         JButton buttonSettings = new JButton("Settings");
             buttonSettings.addActionListener(e-> tabs.show(tabHolder, "settings"));
 
-        styleButton(UIManager.basic, 24, buttonStart, buttonContinue, buttonTutorial, buttonSettings);
+        styleButton(AssetManager.basic, 24, buttonStart, buttonContinue, buttonTutorial, buttonSettings);
         resizeButton(new Dimension(120, 50), buttonStart, buttonContinue, buttonTutorial, buttonSettings);
 
         // return to main menu
@@ -86,7 +86,7 @@ public class MainWindow {
             gbc.anchor = GridBagConstraints.CENTER;
             gbc.insets = new Insets(5, 5, 5, 5);
 
-            JLabel logo = new JLabel(new ImageIcon(getImage("logo", 600, 290)));
+            JLabel logo = new JLabel((getImage("logo", 600, 290)));
             titleMenu.add(logo, gbc);
             gbc.gridy++;
             titleMenu.add(buttonStart, gbc);

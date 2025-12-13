@@ -1,10 +1,9 @@
 package GUI;
 
-import javax.swing.*;
 import java.util.*;
 
-import static GUI.UIManager.getImage;
-import static GUI.UIManager.getKey;
+import static GUI.AssetManager.getImage;
+import static GUI.AssetManager.getKey;
 
 public interface PowerCard {
     String getCardHint();
@@ -33,7 +32,7 @@ class Blockers extends hasTarget implements PowerCard{
     public void triggerEffect(Player recipient, Phase phase) {
         msg = "Cannot play %s cards this turn.".formatted(this.target);
         if(phase != Phase.BEGIN) return;
-        recipient.inflicted.setIcon(new ImageIcon (getImage(getKey(this), 90, 90)));
+        recipient.inflicted.setIcon((getImage(getKey(this), 90, 90)));
         recipient.inflicted.setToolTipText(getCardHint());
         ArrayList<Integer> targets = getApplicableTargets(recipient);
         for(int x : targets){
@@ -74,7 +73,7 @@ class Morphers extends hasTarget implements PowerCard{
         String type = Card.types[recipient.playedCard.getType()];
         if (type.equals(target)) {
             recipient.playedCard.setType(this.getType());
-            recipient.powerEffect.setIcon(new ImageIcon (getImage(getKey(this), 90, 90)));
+            recipient.powerEffect.setIcon((getImage(getKey(this), 90, 90)));
         }
     }
 }
@@ -104,7 +103,7 @@ class Discards extends hasTarget implements PowerCard{
         }
 
         if(phase != Phase.END) return;
-        recipient.inflicted.setIcon(new ImageIcon (getImage(getKey(this), 90, 90)));
+        recipient.inflicted.setIcon((getImage(getKey(this), 90, 90)));
         recipient.inflicted.setToolTipText(getCardHint());
         ArrayList<Integer> targets = getApplicableTargets(recipient);
 
