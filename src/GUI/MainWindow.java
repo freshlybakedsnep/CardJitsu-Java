@@ -62,7 +62,7 @@ public class MainWindow {
         JButton buttonSettings = new JButton("Settings");
             buttonSettings.addActionListener(e-> tabs.show(tabHolder, "settings"));
 
-        styleButton(AssetManager.basic, 24, buttonStart, buttonContinue, buttonTutorial, buttonSettings);
+        styleButton(getGameFont("UI"), 24, buttonStart, buttonContinue, buttonTutorial, buttonSettings);
         resizeButton(new Dimension(120, 50), buttonStart, buttonContinue, buttonTutorial, buttonSettings);
 
         // return to main menu

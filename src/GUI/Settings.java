@@ -7,8 +7,7 @@ import java.text.NumberFormat;
 import java.text.ParseException;
 import java.util.*;
 
-import static GUI.AssetManager.resizeButton;
-import static GUI.AssetManager.styleButton;
+import static GUI.AssetManager.*;
 
 public class Settings {
     JPanel window = new AssetManager.CustomWindow(new Dimension(1000, 700));
@@ -40,7 +39,7 @@ public class Settings {
 
                 JToggleButton toggle = new JToggleButton();
                     resizeButton(new Dimension(40, 40), toggle);
-                    styleButton(AssetManager.basic, 24, new Color(0, 111, 194), new Color(5, 84, 153), toggle);
+                    styleButton(getGameFont("UI"), 24, new Color(0, 111, 194), new Color(5, 84, 153), toggle);
                     toggle.setSelected(true);
                     toggle.addChangeListener(e -> {
                         deck.pcEnabled = toggle.isSelected();
@@ -66,7 +65,7 @@ public class Settings {
         }
 
         buttonSave = new JButton("Save");
-            styleButton(AssetManager.basic, 24, new Color(2, 128, 204), new Color(5, 84, 153), buttonSave);
+            styleButton(getGameFont("UI"), 24, new Color(2, 128, 204), new Color(5, 84, 153), buttonSave);
             resizeButton(new Dimension(80, 40), buttonSave);
             buttonSave.addActionListener(e-> deck.updateTotalPower());
 
@@ -87,7 +86,8 @@ public class Settings {
             panel.setLayout(new BoxLayout(panel, BoxLayout.LINE_AXIS));
 
             JLabel name = new JLabel(deck.name);
-                name.setFont(new Font("Burbank Big Cd Bd", Font.PLAIN, 24));
+                name.setFont(getGameFont("Modern").deriveFont(Font.PLAIN, 24));
+                name.setForeground(new Color(247, 252, 254));
                 name.setToolTipText(deck.hint);
 
             NumberFormat format = NumberFormat.getIntegerInstance();
@@ -111,8 +111,11 @@ public class Settings {
                 field.setPreferredSize(new Dimension(50, 35));
                 field.setMaximumSize(new Dimension(50, 35));
                 field.setValue(deck.weight);
-                field.setFont(AssetManager.basic.deriveFont(Font.PLAIN, 18));
                 field.setColumns(1);
+                field.setFont(getGameFont("UI").deriveFont(Font.PLAIN, 18));
+                field.setDisabledTextColor(new Color(1, 77, 126));
+                field.setForeground(new Color(0, 204, 0));
+                field.setBackground(new Color(0, 82, 155));
                 field.setBorder(BorderFactory.createEmptyBorder(0,5, 0, 5));
                 field.addPropertyChangeListener("value", evt -> deck.weight = ((Number) (field.getValue())).intValue());
 
@@ -126,12 +129,12 @@ public class Settings {
                     field.setText(Integer.toString(deck.weight));
                 });
             }
-            styleButton(AssetManager.basic, 18, v);
+            styleButton(getGameFont("UI"), 18, v);
             resizeButton(new Dimension(40, 25), v);
 
             toggle = new JToggleButton();
             resizeButton(new Dimension(40, 40), toggle);
-            styleButton(AssetManager.basic, 24, new Color(0, 111, 194), new Color(5, 84, 153), toggle);
+            styleButton(getGameFont("UI"), 24, new Color(0, 111, 194), new Color(5, 84, 153), toggle);
             toggle.addChangeListener(e -> {
                 deck.isActive = (toggle.isEnabled() && toggle.isSelected());
                 field.setEnabled(deck.isActive);
@@ -139,10 +142,9 @@ public class Settings {
                     b.setEnabled(deck.isActive);
                 }
             });
-            field.addPropertyChangeListener("enabled", evt -> field.setBackground(field.isEnabled()? Color.white : field.getBackground().darker()));
             toggle.setSelected(deck.isActive);
 
-            panel.add(Box.createHorizontalStrut(150));
+            panel.add(Box.createHorizontalStrut(125));
             panel.add(toggle);
             panel.add(Box.createHorizontalStrut(5));
             panel.add(v[0]);

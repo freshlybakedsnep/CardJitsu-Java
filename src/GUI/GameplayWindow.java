@@ -75,7 +75,7 @@ public class GameplayWindow {
                 GridBagConstraints gbc = new GridBagConstraints();
 
             JLabel message = new JLabel();
-                message.setFont(AssetManager.styled.deriveFont(Font.PLAIN, 64));
+                message.setFont(getGameFont("Pop").deriveFont(Font.PLAIN, 64));
                 message.setOpaque(false);
                 message.setVisible(false);
                 gbc.gridx = 0;
@@ -98,8 +98,8 @@ public class GameplayWindow {
         centerPanel.add(Box.createVerticalStrut(5));
 
             JButton buttonShowCards = new JButton("Reveal");
-                styleButton(AssetManager.basic, 24, buttonShowCards);
-                resizeButton(new Dimension(150, 140), buttonShowCards);
+                styleButton(getGameFont("UI"), 24, buttonShowCards);
+                resizeButton(new Dimension(150, 130), buttonShowCards);
                 buttonShowCards.setVerticalAlignment(SwingConstants.TOP);
                 buttonShowCards.setVerticalTextPosition(SwingConstants.BOTTOM);
                 buttonShowCards.setIcon((getImage("deck", 120, 91)));
@@ -124,7 +124,7 @@ public class GameplayWindow {
         // Link the created components to the eventHandler
         eventHandler.setButtons(buttonShowCards, buttonNextRound, buttonPlayAgain);
         eventHandler.setLinks(powerEffectSymbol, message, scoreCard, winningCards);
-        styleButton(AssetManager.basic, 24, buttonNextRound, buttonPlayAgain, buttonToTitle);
+        styleButton(getGameFont("UI"), 24, buttonNextRound, buttonPlayAgain, buttonToTitle);
         resizeButton(new Dimension(80, 40), buttonToTitle);
         resizeButton(new Dimension(120, 40), buttonNextRound, buttonPlayAgain);
     }

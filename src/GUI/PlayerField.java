@@ -4,8 +4,7 @@ import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
 
-import static GUI.AssetManager.resizeButton;
-import static GUI.AssetManager.styleButton;
+import static GUI.AssetManager.*;
 
 public class PlayerField{
     JPanel field, scorer, cards;
@@ -48,7 +47,7 @@ public class PlayerField{
             areas.add(previewGroup, gbc); gbc.gridy++;
 
             name = new JLabel();
-                name.setFont(AssetManager.fun.deriveFont(Font.PLAIN, 16));
+                name.setFont(getGameFont("Pop").deriveFont(Font.PLAIN, 16));
                 name.setForeground(Color.BLACK);
                 name.setBackground(Color.yellow);
                 name.setHorizontalTextPosition(SwingConstants.LEADING);
@@ -99,7 +98,7 @@ public class PlayerField{
 
         field.add(areas, BorderLayout.PAGE_END);
 
-        styleButton(AssetManager.basic, 24, lock, start);
+        styleButton(getGameFont("UI"), 24, lock, start);
         resizeButton(new Dimension(120, 40), lock, start);
 
         scorer = new JPanel();

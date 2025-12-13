@@ -2,6 +2,7 @@ package GUI;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
+import javax.swing.border.Border;
 import javax.swing.plaf.basic.BasicButtonUI;
 import javax.swing.plaf.basic.BasicPanelUI;
 import java.awt.*;
@@ -18,31 +19,17 @@ import java.util.Objects;
 public class AssetManager {
     private static final Map<String, BufferedImage> RAW_IMG = new HashMap<>();
     private static final Map<String, ImageIcon> GEN_IMG = new HashMap<>();
-    public static Font styled, basic, fun;
+    private static final Map<String, Color> COLORS = new HashMap<>();
+    private static final Map<String, Border> BORDERS = new HashMap<>();
+
+    private static final Map<String, Font> fonts = new HashMap<>();
+
+    private static final String[][] cols = {
+            {"red", "blue", "yellow", "green", "orange", "purple"},
+            {"#e23c26", "#1148a1", "#fbeb2d", "#61b946", "#f7952b", "#a399ca"}
+    };
 
     static {
-        try {
-            InputStream is = AssetManager.class.getResourceAsStream("/assets/A.C.M.E. Explosive.ttf");
-            assert is != null;
-            fun = Font.createFont(Font.TRUETYPE_FONT, is);
-        } catch (FontFormatException | IOException e) {
-            throw new RuntimeException(e);
-        }
-        try {
-            InputStream is = AssetManager.class.getResourceAsStream("/assets/burbankbigcondensed_bold.otf");
-            assert is != null;
-            basic = Font.createFont(Font.TRUETYPE_FONT, is);
-        } catch (FontFormatException | IOException e) {
-            throw new RuntimeException(e);
-        }
-        try {
-            InputStream is = AssetManager.class.getResourceAsStream("/assets/candombe.ttf");
-            assert is != null;
-            styled = Font.createFont(Font.TRUETYPE_FONT, is);
-        } catch (FontFormatException | IOException e) {
-            throw new RuntimeException(e);
-        }
-
         fetch("deck", "/assets/deck.png");
 
         fetch("fire", "/assets/fire.png");
@@ -82,6 +69,15 @@ public class AssetManager {
         fetch("null", "/assets/null.png");
         fetch("logo", "/assets/logo.png");
         fetch("cardBack", "/assets/cardback.png");
+
+        for(int x=0; x<cols[0].length; x++){
+            COLORS.put(cols[0][x], Color.decode(cols[1][x]));
+        }
+
+        patch("UI", "/assets/burbankbigcondensed_bold.otf");
+        patch("Styled", "/assets/candombe.ttf");
+        patch("Pop", "/assets/A.C.M.E. Explosive.ttf");
+        patch("Modern", "/assets/Helvetica.ttf");
     }
 
     private static void fetch(String item, String path){
@@ -90,6 +86,27 @@ public class AssetManager {
         } catch (IOException e){
             throw new RuntimeException();
         }
+    }
+    private static void patch(String item, String path){
+        try {
+            InputStream is = AssetManager.class.getResourceAsStream(path);
+            assert is != null;
+            fonts.put(item, Font.createFont(Font.TRUETYPE_FONT, is));
+        } catch (FontFormatException | IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public static Border getBorder(String key, int margin){
+        String cacheKey = key + margin;
+        Border cached = BORDERS.get(cacheKey);
+        if(cached != null){
+            return cached;
+        }
+
+        Border bor = BorderFactory.createMatteBorder(margin, margin, margin, margin, COLORS.get(key));
+        BORDERS.put(cacheKey, bor);
+        return bor;
     }
 
     public static ImageIcon getImage(String key, int maxW, int maxH){
@@ -142,16 +159,12 @@ public class AssetManager {
         return scaled;
     }
 
-    public static Color hex(String input){
-        return Color.decode(switch (input){
-            case "red" -> "#e23c26";
-            case "blue" -> "#1148a1";
-            case "yellow" -> "#fbeb2d";
-            case "green" -> "#61b946";
-            case "orange" -> "#f7952b";
-            case "purple" -> "#a399ca";
-            default -> "";
-        });
+    public static Color hex(String key){
+        return COLORS.getOrDefault(key, Color.white);
+    }
+
+    public static Font getGameFont(String key){
+        return fonts.get(key);
     }
 
     public static String getKey(Object card){

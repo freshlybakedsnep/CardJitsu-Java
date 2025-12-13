@@ -5,8 +5,7 @@ import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
-import static GUI.AssetManager.resizeButton;
-import static GUI.AssetManager.styleButton;
+import static GUI.AssetManager.*;
 
 public class Tutorial {
 
@@ -46,7 +45,7 @@ public class Tutorial {
         });
 
         buttonExitTutorial.setFocusable(false);
-        styleButton(AssetManager.fun, 24, buttonExitTutorial);
+        styleButton(getGameFont("Pop"), 24, buttonExitTutorial);
         resizeButton(new Dimension(40, 40), buttonExitTutorial);
 
         GridBagConstraints gbc = new GridBagConstraints();
@@ -88,7 +87,7 @@ public class Tutorial {
                 next.addActionListener(e -> update(Math.min(++curr, haiku.length)));
         navigation.add(next, gbc);
 
-        styleButton(AssetManager.basic, 24, prev, next);
+        styleButton(getGameFont("UI"), 24, prev, next);
         resizeButton(new Dimension(40, 40), prev, next);
 
         gbc.gridx = 0; gbc.gridy = 1; gbc.anchor = GridBagConstraints.NORTH;
@@ -107,7 +106,7 @@ public class Tutorial {
     }
 
     private void stylized(JLabel txt){
-        txt.setFont(AssetManager.basic.deriveFont(Font.PLAIN, 24));
+        txt.setFont(getGameFont("UI").deriveFont(Font.PLAIN, 24));
         txt.setHorizontalTextPosition(SwingConstants.CENTER);
         txt.setOpaque(false);
     }

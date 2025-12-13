@@ -3,9 +3,7 @@ package GUI;
 import javax.swing.*;
 import java.awt.*;
 
-import static GUI.AssetManager.hex;
-import static GUI.AssetManager.getImage;
-import static GUI.AssetManager.getKey;
+import static GUI.AssetManager.*;
 
 public class InteractiveCard {
     // basically stores the card it is supposed to display
@@ -61,7 +59,7 @@ public class InteractiveCard {
         foreground = new JLabel();
         foreground.setOpaque(true);
         foreground.setBounds((int)(Math.pow(2, mult)-1),(int)(Math.pow(2, mult)-2), typeIcon, font+ typeIcon +4);
-        foreground.setFont((AssetManager.basic.deriveFont(Font.PLAIN, font)));
+        foreground.setFont((getGameFont("UI").deriveFont(Font.PLAIN, font)));
         foreground.setVerticalTextPosition(SwingConstants.BOTTOM);
         foreground.setHorizontalTextPosition(SwingConstants.CENTER);
         foreground.setHorizontalAlignment(SwingConstants.LEFT);
@@ -99,16 +97,13 @@ public class InteractiveCard {
             button.setToolTipText(p.getCardHint());
 
         // changing the display's border color and adding the PowerCard information
-        background.setBorder(BorderFactory.createMatteBorder(margin, margin, margin, margin,
-                hex(card.getColor())));
+        background.setBorder(getBorder(card.getColor(), margin));
         background.setIcon((getImage(getKey(card), powIcon, powIcon)));
 
         // changing the displayed type and number (and color)
         foreground.setBackground(hex(card.getColor()));
         foreground.setText(Integer.toString(card.getNumber()));
-
         foreground.setIcon((getImage(Card.types[card.getType()], typeIcon, typeIcon)));
-
     }
 
     public void enable(){
@@ -117,10 +112,8 @@ public class InteractiveCard {
         background.setEnabled(true);
 
         if(card != null) {
-            background.setBorder(BorderFactory.createMatteBorder(margin, margin, margin, margin,
-                    hex(card.getColor())));
+            background.setBorder(getBorder(card.getColor(), margin));
             foreground.setBackground(hex(card.getColor()));
-
             background.setBackground(Color.white);
         }
 
