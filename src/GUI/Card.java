@@ -9,6 +9,14 @@ public class Card implements Cloneable{
     private int number;
     private String color;
 
+    public Card(){}
+
+    public Card(int type, int number, String color){
+        this.number = number;
+        this.type = type;
+        this.color = color;
+    }
+
     public void setNumber(int number){
         this.number = number;
     }
