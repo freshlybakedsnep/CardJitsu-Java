@@ -10,13 +10,12 @@ import java.util.*;
 import static GUI.AssetManager.*;
 
 public class Settings {
-    JPanel window = new AssetManager.CustomWindow(new Dimension(1000, 700));
+    JPanel window = new AssetManager.CustomWindow();
     JButton buttonSave;
 
     public Settings(CardPool deck){
         JPanel pane = new JPanel(new GridBagLayout());
             pane.setOpaque(false);
-            pane.setSize(1000, 700);
 
         GridBagConstraints gbc = new GridBagConstraints();
             gbc.anchor = GridBagConstraints.WEST;
@@ -73,7 +72,6 @@ public class Settings {
         window.add(pane, gbc); gbc.gridy++;
         gbc.insets.top = 0; gbc.insets.bottom = 20; gbc.anchor = GridBagConstraints.CENTER;
         window.add(buttonSave, gbc);
-
     }
 
     static class PowerCardSettings {
@@ -112,11 +110,11 @@ public class Settings {
                 field.setMaximumSize(new Dimension(50, 35));
                 field.setValue(deck.weight);
                 field.setColumns(1);
+                field.setBorder(new RoundedBorder(Color.black, 2, 0.7));
                 field.setFont(getGameFont("UI").deriveFont(Font.PLAIN, 18));
                 field.setDisabledTextColor(new Color(1, 77, 126));
                 field.setForeground(new Color(0, 204, 0));
                 field.setBackground(new Color(0, 82, 155));
-                field.setBorder(BorderFactory.createEmptyBorder(0,5, 0, 5));
                 field.addPropertyChangeListener("value", evt -> deck.weight = ((Number) (field.getValue())).intValue());
 
             JButton[] v = new JButton[2];
@@ -156,6 +154,5 @@ public class Settings {
             panel.add(name);
             panel.setOpaque(false);
         }
-
     }
 }

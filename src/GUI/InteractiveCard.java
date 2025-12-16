@@ -2,6 +2,7 @@ package GUI;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.geom.RoundRectangle2D;
 
 import static GUI.AssetManager.*;
 
@@ -21,7 +22,6 @@ public class InteractiveCard {
     JLabel background;          // holds the border of the card and its power card effect
     JLabel foreground;          // holds the card's type and number
 
-    // display2: cardBack
     private final int margin;
     private final int typeIcon;
     private final int powIcon;
@@ -46,30 +46,63 @@ public class InteractiveCard {
 
         // JLayeredPane to for layering each component
         JLayeredPane cardFront = new JLayeredPane();
+            cardFront.setOpaque(false);
             cardFront.setPreferredSize(new Dimension(width, height));
 
         // setting up placeholders
-        background = new JLabel();
-        background.setOpaque(true);
+        background = new JLabel(){
+            @Override
+            protected void paintComponent(Graphics g){
+                int radius = (int) (Math.min(getWidth(), getHeight()) * 0.2);
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                Shape clip = new RoundRectangle2D.Float(0, 0, getWidth(), getHeight(), radius, radius);
+
+                g2.setClip(clip);
+                g2.setColor(getBackground());
+                g2.fill(clip);
+
+                g2.dispose();
+                super.paintComponent(g);
+            }
+        };
+        background.setOpaque(false);
         background.setBounds(0,0, width, height);
         background.setHorizontalAlignment(SwingConstants.RIGHT);
         background.setVerticalAlignment(SwingConstants.TOP);
+        background.addPropertyChangeListener("enabled", evt ->  {
+            boolean disabled = !(Boolean) evt.getNewValue();
+            if (card == null) return;
+            background.setBorder(getBorder(card.getColor(), margin, disabled));
+            background.setIcon((getImage(getKey(card), powIcon, powIcon)));
+        });
 
         // setting up placeholders (1)
         foreground = new JLabel();
         foreground.setOpaque(true);
-        foreground.setBounds((int)(Math.pow(2, mult)-1),(int)(Math.pow(2, mult)-2), typeIcon, font+ typeIcon +4);
+        foreground.setBounds((int)(Math.pow(2, mult)),(int)(Math.pow(2, mult)), typeIcon, font+ typeIcon +4);
         foreground.setFont((getGameFont("UI").deriveFont(Font.PLAIN, font)));
         foreground.setVerticalTextPosition(SwingConstants.BOTTOM);
         foreground.setHorizontalTextPosition(SwingConstants.CENTER);
         foreground.setHorizontalAlignment(SwingConstants.LEFT);
         foreground.setVerticalAlignment(SwingConstants.TOP);
+        foreground.addPropertyChangeListener("enabled", evt ->  {
+            boolean disabled = !(Boolean) evt.getNewValue();
+            if (card == null) return;
+            Color c = hex(card.getColor());
+            Color b = disabled
+                    ? desaturate(c)
+                    : c;
+            foreground.setBackground(b);
+        });
 
         // setting up placeholders (2)
         button = new JToggleButton();
         button.setBounds(0,0, width, height);
-        button.setFocusable(false);
         button.setContentAreaFilled(false);
+        button.setBorderPainted(false);
+        button.setFocusable(false);
+        button.setOpaque(false);
 
         // adding the layers of cardFront
         cardFront.add(background, Integer.valueOf(0));
@@ -77,27 +110,22 @@ public class InteractiveCard {
                 cardFront.add(button, Integer.valueOf(2));
 
         // adding each display
-        sides.addLayoutComponent(cardBack, "back");
         sides.addLayoutComponent(cardFront, "face");
-        cardContainer.add(cardBack, "back");
+        sides.addLayoutComponent(cardBack, "back");
         cardContainer.add(cardFront, "face");
+        cardContainer.add(cardBack, "back");
 
         // displaying the cardBack as the default display
         sides.show(cardContainer, "back");
     }
 
     public void setCard(Card card){
-        // this is where the display of the cardFront is updated to match the card's content
-
-        // updating the card's information
         this.card = card;
 
-        button.setToolTipText(null);
-        if(card instanceof PowerCard p)
-            button.setToolTipText(p.getCardHint());
+        button.setToolTipText(card instanceof PowerCard p ? p.getCardHint() : null);
 
         // changing the display's border color and adding the PowerCard information
-        background.setBorder(getBorder(card.getColor(), margin));
+        background.setBorder(getBorder(card.getColor(), margin, false));
         background.setIcon((getImage(getKey(card), powIcon, powIcon)));
 
         // changing the displayed type and number (and color)
@@ -111,37 +139,16 @@ public class InteractiveCard {
         foreground.setEnabled(true);
         background.setEnabled(true);
 
-        if(card != null) {
-            background.setBorder(getBorder(card.getColor(), margin));
-            foreground.setBackground(hex(card.getColor()));
-            background.setBackground(Color.white);
-        }
-
         button.setToolTipText(null);
         if(card instanceof PowerCard p){
             button.setToolTipText(p.getCardHint());
         }
-
     }
 
     public void disable(){
         button.setEnabled(false);
         foreground.setEnabled(false);
         background.setEnabled(false);
-
-        Color color = foreground.getBackground();
-
-        float[] hsb = new float[3];
-        Color.RGBtoHSB(color.getRed(), color.getGreen(), color.getBlue(), hsb);
-
-        hsb[1] = 0f;
-        hsb[2] = 0.5f;
-
-        Color desaturated = Color.getHSBColor(hsb[0], hsb[1], hsb[2]);
-        foreground.setBackground(desaturated);
-        background.setBackground(Color.decode("#d7d7d7"));
-        background.setBorder(BorderFactory.createMatteBorder(margin, margin, margin, margin,
-                desaturated));
     }
 
     public Card getCard(){

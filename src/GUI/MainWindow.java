@@ -49,7 +49,10 @@ public class MainWindow {
             });
 
         JButton buttonContinue = new JButton("Continue");
-            buttonContinue.addActionListener(e -> scenes.show(mainPanel, "game"));
+            buttonContinue.addActionListener(e -> {
+                scenes.show(mainPanel, "game");
+                if (game.eventHandler.getPhase() != Phase.END) game.eventHandler.rotateTurn();
+            });
             buttonContinue.setEnabled(false);
 
         JButton buttonTutorial = new JButton("Tutorial");
@@ -68,7 +71,7 @@ public class MainWindow {
         // return to main menu
         game.buttonToTitle.addActionListener(e -> {
             scenes.show(mainPanel, "main");
-            buttonContinue.setEnabled(game.eventHandler.onGoing);
+            buttonContinue.setEnabled(true);
         });
 
         // save settings
@@ -109,8 +112,8 @@ public class MainWindow {
         blank.setOpaque(false);
 
         tabHolder.add(blank, "none");
-        tabHolder.add(settings.window, "settings");
-        tabHolder.add(instructions.pane, "rules");
+        tabHolder.add(wrap(settings.window), "settings");
+        tabHolder.add(wrap(instructions.pane), "rules");
         tabHolder.setOpaque(false);
 
         titleScreen.add(titleMenu, Integer.valueOf(0));
@@ -120,6 +123,13 @@ public class MainWindow {
         mainPanel.add(game.screens, "game");
 
         window.setVisible(true);
+    }
+
+    private JPanel wrap(JComponent c){
+        JPanel p = new JPanel(new GridBagLayout());
+        p.setOpaque(false);
+        p.add(c);
+        return p;
     }
 
 }

@@ -9,7 +9,7 @@ import static GUI.AssetManager.*;
 
 public class Tutorial {
 
-    JPanel pane = new AssetManager.CustomWindow(new Dimension(1000, 700));
+    JPanel pane = new AssetManager.CustomWindow();
     int curr = 0;
 
     JLabel ind = new JLabel();
@@ -34,9 +34,23 @@ public class Tutorial {
             {"Cards may drift away,", "Taken by unseen fingers,", "Fortune's whim is played."}
     };
 
+    ImageIcon[][] images = {
+            {},
+            {getImage("change_w", 500, 300)},
+            {getImage("change_s", 500, 300)},
+            {getImage("change_f", 500, 300)},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {getImage("increase", 200, 200), getImage("decrease", 200, 200), getImage("reverse", 200, 200)},
+            {getImage("change_f", 340, 340), getImage("block_w", 180, 180)},
+            {getImage("discard_r", 200, 200), getImage("discard_bs", 180, 180), getImage("discard_s", 200, 200)}
+    };
+
     public Tutorial(){
-        pane.setSize(new Dimension(1000, 700));
-        pane.setBackground(new Color(240, 235, 219));
         pane.addMouseListener(new MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent e) {
@@ -49,7 +63,9 @@ public class Tutorial {
         resizeButton(new Dimension(40, 40), buttonExitTutorial);
 
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.gridx = gbc.gridy = 0; gbc.anchor = GridBagConstraints.CENTER;
+        gbc.gridx = gbc.gridy = 0;
+        gbc.weighty = 1;
+        gbc.anchor = GridBagConstraints.CENTER;
         gbc.insets = new Insets(5,5,5,5);
 
         for(int x=0; x<haiku.length; x++){
@@ -62,14 +78,22 @@ public class Tutorial {
                 slide.add(l, gbc);
                 gbc.gridy++;
             }
+            JPanel contentBox = new JPanel(new FlowLayout(FlowLayout.CENTER, 5, 0));
+            contentBox.setPreferredSize(new Dimension(500, 340));
+            slide.add(contentBox, gbc);
+            contentBox.setBackground(Color.orange);
+            for(ImageIcon img: images[x]){
+                JLabel imgh = new JLabel(img);
+                contentBox.add(imgh);
+            }
+
             pageHolder.add(slide, Integer.toString(x));
         }
         pageHolder.setOpaque(false);
 
         gbc.gridy = 0;
+
         JPanel navigation = new JPanel(new GridBagLayout());
-        gbc.anchor = GridBagConstraints.NORTHEAST;
-        pane.add(buttonExitTutorial, gbc); gbc.gridy++;
             navigation.setOpaque(false);
             prev = new JButton("<");
                 prev.setFocusable(false);
@@ -78,8 +102,9 @@ public class Tutorial {
         navigation.add(prev, gbc);  gbc.gridx++;
 
             stylized(ind);
-            ind.setPreferredSize(new Dimension(60, 20));
+            ind.setPreferredSize(new Dimension(75, 40));
             ind.setHorizontalAlignment(SwingConstants.CENTER);
+            ind.setBorder(new RoundedBorder(Color.black, 2, 0.7));
         navigation.add(ind, gbc);   gbc.gridx++;
 
             next = new JButton(">");
@@ -87,14 +112,24 @@ public class Tutorial {
                 next.addActionListener(e -> update(Math.min(++curr, haiku.length)));
         navigation.add(next, gbc);
 
+        gbc.insets = new Insets(10, 10, 10, 10);
+        gbc.gridx = gbc.gridy = 0;
+        gbc.weightx = 0;
+        gbc.anchor = GridBagConstraints.NORTHEAST;
+
         styleButton(getGameFont("UI"), 24, prev, next);
         resizeButton(new Dimension(40, 40), prev, next);
+        pane.add(buttonExitTutorial, gbc);
 
-        gbc.gridx = 0; gbc.gridy = 1; gbc.anchor = GridBagConstraints.NORTH;
-        pane.add(navigation, gbc);
+        gbc.insets = new Insets(20, 10, 0, 10);
         gbc.anchor = GridBagConstraints.CENTER;
-        gbc.gridy++;
+        gbc.weightx = 1;
         pane.add(pageHolder, gbc);
+
+        gbc.insets = new Insets(0, 10, 20, 10);
+        gbc.gridy++;
+        gbc.anchor = GridBagConstraints.NORTH;
+        pane.add(navigation, gbc);
     }
 
     public void update(int x){

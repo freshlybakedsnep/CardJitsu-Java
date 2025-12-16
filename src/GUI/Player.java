@@ -47,7 +47,8 @@ public class Player{
     int blockedCards;
 
     JLabel powerEffect, inflicted;
-    final JButton lockCardButton, startButton;
+    final JButton lockCardButton,
+            startButton;
 
     public Player(String name, PlayerField field, CardPool deck, EventHandler eventHandler){
         this.eventHandler = eventHandler;
@@ -72,7 +73,6 @@ public class Player{
                 lockCardButton.setVisible(blockedCards == 5);
                 canPlay = (blockedCards != 5);
             });
-
 
         powerEffect = this.field.pcIndicator;
         inflicted = this.field.inflicted;       // for blocker symbol
@@ -122,7 +122,6 @@ public class Player{
             if(playedCard != null){
                 returnCard();
             }
-
             playedCard = card.getCard();
             card.cardContainer.setVisible(false);
 
@@ -248,6 +247,7 @@ public class Player{
         for(InteractiveCard card: hand){
             card.card = null;
         }
+        field.inflicted.setIcon(null);
         isWinner = false;
         setName(pname);
     }

@@ -45,6 +45,7 @@ public class PlayerField{
                 previewGroup.add(previewCard.cardContainer, ig);
 
             areas.add(previewGroup, gbc); gbc.gridy++;
+            gbc.anchor = GridBagConstraints.WEST;
 
             name = new JLabel();
                 name.setFont(getGameFont("Pop").deriveFont(Font.PLAIN, 16));

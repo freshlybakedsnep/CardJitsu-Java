@@ -4,7 +4,6 @@ import javax.imageio.ImageIO;
 import javax.swing.*;
 import javax.swing.border.Border;
 import javax.swing.plaf.basic.BasicButtonUI;
-import javax.swing.plaf.basic.BasicPanelUI;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -19,6 +18,7 @@ import java.util.Objects;
 public class AssetManager {
     private static final Map<String, BufferedImage> RAW_IMG = new HashMap<>();
     private static final Map<String, ImageIcon> GEN_IMG = new HashMap<>();
+
     private static final Map<String, Color> COLORS = new HashMap<>();
     private static final Map<String, Border> BORDERS = new HashMap<>();
 
@@ -97,16 +97,35 @@ public class AssetManager {
         }
     }
 
-    public static Border getBorder(String key, int margin){
-        String cacheKey = key + margin;
+    public static Border getBorder(String key, int margin, boolean disabled){
+        String cacheKey = key + ':' + margin + ':' + disabled;
         Border cached = BORDERS.get(cacheKey);
         if(cached != null){
             return cached;
         }
+        Color base = COLORS.get(key);
+        Color color = disabled
+                ? desaturate(base)
+                : base;
 
-        Border bor = BorderFactory.createMatteBorder(margin, margin, margin, margin, COLORS.get(key));
+        Border bor = new RoundedBorder(color, margin, 0.1) ;
         BORDERS.put(cacheKey, bor);
+        COLORS.put(key+disabled, color);
         return bor;
+    }
+
+    public static Color desaturate(Color c) {
+        float[] hsb = Color.RGBtoHSB(
+                c.getRed(),
+                c.getGreen(),
+                c.getBlue(),
+                null
+        );
+
+        hsb[1] *= (float) 0.0;
+        hsb[2] *= (float) 0.75;
+
+        return Color.getHSBColor(hsb[0], hsb[1], hsb[2]);
     }
 
     public static ImageIcon getImage(String key, int maxW, int maxH){
@@ -199,14 +218,11 @@ public class AssetManager {
             styleButton(font, size, 4, button.getBackground(), button.getForeground(),button);
         }
     }
-
     public static void styleButton(Font font, int size, Color bg, Color border, AbstractButton button){
         styleButton(font, size, 4, bg, border, button);
     }
-
     public static void styleButton(Font font, int size, int thickness, Color bg, Color border, AbstractButton button){
         int elevation = 4;
-
         button.setFont(font.deriveFont(Font.PLAIN, size));
         button.setHorizontalTextPosition(SwingConstants.CENTER);
         button.setVerticalTextPosition(SwingConstants.CENTER);
@@ -224,6 +240,8 @@ public class AssetManager {
             if(!m.isEnabled() || m.isPressed()) button.setMargin(new Insets(elevation,0, 0,0));
             else button.setMargin(new Insets(0,0, elevation,0));
         });
+
+
 
         button.setUI(new BasicButtonUI(){
             @Override
@@ -295,33 +313,70 @@ public class AssetManager {
         }
     }
     public static class CustomWindow extends JPanel{
-        public CustomWindow(Dimension d){
+        @Override
+        public Dimension getPreferredSize(){
+            return super.getPreferredSize();
+        }
+
+        @Override
+        protected void paintComponent(Graphics g){
+            super.paintComponent(g);
+            Graphics2D g2 = (Graphics2D) g.create();
+            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+            Shape roundRect = new RoundRectangle2D.Float(0, 0, getWidth(), getHeight(), 30, 30);
+            g2.setClip(roundRect);
+            g2.setColor(new Color(2, 128, 204));
+            g2.fill(roundRect);
+            g2.setColor(new Color(5, 84, 153));
+            g2.setStroke(new BasicStroke(10));
+            g2.draw(roundRect);
+
+            g2.dispose();
+        }
+
+        public CustomWindow(){
             setLayout(new GridBagLayout());
-            setSize(d);
             addMouseListener(new MouseAdapter() {
                 @Override
                 public void mousePressed(MouseEvent e) {
                     requestFocusInWindow();
                 }
             });
+        }
+    }
 
-            setUI(new BasicPanelUI(){
-                @Override
-                public void paint(Graphics g, JComponent c) {
-                    Graphics2D g2 = (Graphics2D) g.create();
-                    g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-                    Shape roundRect = new RoundRectangle2D.Float(0, 0, getWidth(), getHeight(), 30, 30);
-                    g2.setClip(roundRect);
-                    g2.setColor(new Color(2, 128, 204));
-                    g2.fill(roundRect);
-                    g2.setColor(new Color(5, 84, 153));
-                    g2.setStroke(new BasicStroke(10));
-                    g2.draw(roundRect);
+    public static class RoundedBorder implements Border{
+        private final int thickness;
+        private final Color color;
+        private final double mult;
 
-                    g2.dispose();
-                    super.paint(g,c);
-                }
-            });
+        public RoundedBorder(Color color, int thickness, double mult){
+            this.color = color;
+            this.thickness = thickness;
+            this.mult = mult;
+        }
+
+        @Override public Insets getBorderInsets(Component c){
+            return new Insets(thickness, thickness, thickness, thickness);
+        }
+
+        @Override public boolean isBorderOpaque() {
+            return false;
+        }
+
+        @Override public void paintBorder(Component c, Graphics g, int x, int y, int width, int height) {
+            int radius = (int) (Math.min(c.getWidth(), c.getHeight()) * mult);
+            Graphics2D g2 = (Graphics2D) g.create();
+            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+            Shape roundRect = new RoundRectangle2D.Float(0, 0, c.getWidth(), c.getHeight(), radius, radius);
+
+            g2.setClip(roundRect);
+            g2.setColor(color);
+            g2.setStroke(new BasicStroke(thickness));
+
+            int offset = thickness / 2;
+            g2.drawRoundRect(x + offset, y + offset, width - thickness, height - thickness, radius, radius);
+            g2.dispose();
         }
     }
 }

@@ -53,29 +53,38 @@ public class GameplayWindow {
         uiPane.setLayout(new BorderLayout());
         uiPane.setOpaque(false);
 
-        JPanel upperPanel = new JPanel();
-        upperPanel.setLayout(new BoxLayout(upperPanel, BoxLayout.Y_AXIS));
-        upperPanel.setOpaque(false);
+        JPanel upperPanel = new JPanel(new GridBagLayout());
+            upperPanel.setSize(1280, 400);
+            upperPanel.setOpaque(false);
+            GridBagConstraints gbcc = new GridBagConstraints();
+                gbcc.gridx = gbcc.gridy = 0; gbcc.anchor = GridBagConstraints.CENTER;
+                gbcc.insets = new Insets(5, 5, 5, 5);
+                gbcc.weightx = 1;
 
             buttonToTitle = new JButton("Back");
                 buttonToTitle.setAlignmentX(Component.RIGHT_ALIGNMENT);
                 buttonToTitle.setVisible(true);
+                buttonToTitle.addActionListener(e -> {
+                    if(eventHandler.getPhase() == Phase.BEGIN)
+                        eventHandler.rotation.getFirst().initialize();
+                });
 
             JLabel powerEffectSymbol = new JLabel();
                 powerEffectSymbol.setMaximumSize(new Dimension(65, 156));
                 powerEffectSymbol.setHorizontalAlignment(SwingConstants.CENTER);
                 powerEffectSymbol.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        upperPanel.add(Box.createVerticalStrut(5));
-        upperPanel.add(buttonToTitle);
-        upperPanel.add(powerEffectSymbol);
+        upperPanel.add(buttonToTitle, gbcc);
+        gbcc.gridy++;
+        upperPanel.add(powerEffectSymbol, gbcc);
 
         JPanel centerPanel = new JPanel(new GridBagLayout());
             centerPanel.setOpaque(false);
                 GridBagConstraints gbc = new GridBagConstraints();
+                gbc.insets = new Insets(10, 5, 10, 5);
 
             JLabel message = new JLabel();
-                message.setFont(getGameFont("Pop").deriveFont(Font.PLAIN, 64));
+                message.setFont(getGameFont("Styled").deriveFont(Font.PLAIN, 64));
                 message.setOpaque(false);
                 message.setVisible(false);
                 gbc.gridx = 0;
@@ -117,6 +126,7 @@ public class GameplayWindow {
 
         centerPanel.add(Box.createVerticalStrut(5));
         centerPanel.add(buttonPlayAgain, gbc);
+        centerPanel.add(Box.createVerticalStrut(40));
 
         uiPane.add(centerPanel, BorderLayout.CENTER);
         uiPane.add(upperPanel, BorderLayout.NORTH);
@@ -124,6 +134,7 @@ public class GameplayWindow {
         // Link the created components to the eventHandler
         eventHandler.setButtons(buttonShowCards, buttonNextRound, buttonPlayAgain);
         eventHandler.setLinks(powerEffectSymbol, message, scoreCard, winningCards);
+
         styleButton(getGameFont("UI"), 24, buttonNextRound, buttonPlayAgain, buttonToTitle);
         resizeButton(new Dimension(80, 40), buttonToTitle);
         resizeButton(new Dimension(120, 40), buttonNextRound, buttonPlayAgain);
@@ -131,7 +142,6 @@ public class GameplayWindow {
 
     public void startGame(){
         eventHandler.preGame(playerL, playerR);
-        eventHandler.newGame();
     }
 }
 
