@@ -31,7 +31,7 @@ class Blockers extends hasTarget implements PowerCard{
     @Override
     public void triggerEffect(Player recipient, Phase phase) {
         msg = "Cannot play %s cards this turn.".formatted(this.target);
-        if(phase != Phase.BEGIN) return;
+        if(phase != Phase.PICK) return;
         recipient.inflicted.setIcon((getImage(getKey(this), 90, 90)));
         recipient.inflicted.setToolTipText(getCardHint());
         ArrayList<Integer> targets = getApplicableTargets(recipient);
@@ -69,7 +69,7 @@ class Morphers extends hasTarget implements PowerCard{
     @Override
     public void triggerEffect(Player recipient, Phase phase) {
         msg = "All %s cards turn into %s cards this turn.".formatted(this.target, Card.types[getType()]);
-        if(phase != Phase.COMBAT) return;
+        if(phase != Phase.DUEL) return;
         String type = Card.types[recipient.playedCard.getType()];
         if (type.equals(target)) {
             recipient.playedCard.setType(this.getType());
@@ -97,12 +97,12 @@ class Discards extends hasTarget implements PowerCard{
 
     @Override
     public void triggerEffect(Player recipient, Phase phase) {
-        if(phase == Phase.BEGIN){
+        if(phase == Phase.PREP){
             recipient.inflicted.setIcon(null);
             recipient.inflicted.setToolTipText(null);
         }
 
-        if(phase != Phase.END) return;
+        if(phase != Phase.DUEL) return;
         recipient.inflicted.setIcon((getImage(getKey(this), 90, 90)));
         recipient.inflicted.setToolTipText(getCardHint());
         ArrayList<Integer> targets = getApplicableTargets(recipient);

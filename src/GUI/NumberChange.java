@@ -29,7 +29,7 @@ public class NumberChange extends Card implements PowerCard{
         }else{
             msg = "The next card played by " + recipient.name + (shift>0? " increases": " decreases") + " by " + shift + ".";
         }
-        if(phase != Phase.COMBAT) return;
+        if(phase != Phase.DUEL) return;
         if(shift == 0){
             recipient.playedCard.setNumber(-recipient.playedCard.getNumber());
             recipient.powerEffect.setToolTipText("Lower card value scores higher.");

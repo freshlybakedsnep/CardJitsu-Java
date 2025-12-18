@@ -51,7 +51,7 @@ public class MainWindow {
         JButton buttonContinue = new JButton("Continue");
             buttonContinue.addActionListener(e -> {
                 scenes.show(mainPanel, "game");
-                if (game.eventHandler.getPhase() != Phase.END) game.eventHandler.rotateTurn();
+                if (game.logic.current_phase != Phase.DUEL) game.logic.RotateTurn();
             });
             buttonContinue.setEnabled(false);
 

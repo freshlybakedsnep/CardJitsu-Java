@@ -33,25 +33,29 @@ public class Player{
     }
 
     private final ScoreTracker[] scores = new ScoreTracker[3];
-    private final EventHandler eventHandler;
+
+    private final GameLogic logic;
     private final PlayerField field;
     private final CardPool deck;
     private final ButtonGroup selection = new ButtonGroup();
     private int index;
 
     String name;
-    boolean isAffected, isWinner, canPlay;
+    boolean isAffected,
+            isWinner,
+            canPlay;
     InteractiveCard cardPreview = new InteractiveCard(2.5);
     InteractiveCard[] hand = new InteractiveCard[5];
     Card playedCard;
     int blockedCards;
 
-    JLabel powerEffect, inflicted;
+    JLabel powerEffect,
+            inflicted;
     final JButton lockCardButton,
             startButton;
 
-    public Player(String name, PlayerField field, CardPool deck, EventHandler eventHandler){
-        this.eventHandler = eventHandler;
+    public Player(String name, PlayerField field, CardPool deck, GameLogic logic){
+        this.logic = logic;
         this.field = field;
         this.deck = deck;
         setName(name);
@@ -165,8 +169,8 @@ public class Player{
             hand[ran.nextInt(0,5)].cardContainer.setVisible(false);
         }
 
-        eventHandler.rotation.remove(this);
-        eventHandler.rotateTurn();
+        logic.playerRotation.remove(this);
+        logic.RotateTurn();
 
         inflicted.setIcon(null);
     }
@@ -229,8 +233,8 @@ public class Player{
         if(isWinner){
             for(int i=0; i<3; i++){
                 src[i].setVisible(false);
-                eventHandler.scoreCard[i].setIcon(src[i].getIcon());
-                eventHandler.scoreCard[i].setBackground(src[i].getBackground());
+                logic.endGameScoreCard[i].setIcon(src[i].getIcon());
+                logic.endGameScoreCard[i].setBackground(src[i].getBackground());
             }
         }
     }
@@ -251,5 +255,4 @@ public class Player{
         isWinner = false;
         setName(pname);
     }
-
 }

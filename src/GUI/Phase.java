@@ -1,5 +1,5 @@
 package GUI;
 
 public enum Phase {
-    BEGIN, COMBAT, END
+    PREP, PICK, DUEL, DONE
 }

@@ -7,7 +7,7 @@ import static GUI.AssetManager.*;
 
 public class GameplayWindow {
 
-    final EventHandler eventHandler;
+    final GameLogic logic;
     final private Player playerL, playerR;
 
     PlayerField left, right;
@@ -22,7 +22,7 @@ public class GameplayWindow {
     CardPool deck = new CardPool();
 
     public GameplayWindow(){
-        eventHandler = new EventHandler();
+        logic = new GameLogic();
 
         screens.setBounds(0,0,1280,720);
         scorePane.setBounds(0,0,1270, 720);
@@ -45,8 +45,8 @@ public class GameplayWindow {
 
         createUiItems();
 
-        playerL = new Player("Player 1", left, deck, eventHandler);
-        playerR = new Player("Player 2", right, deck, eventHandler);
+        playerL = new Player("Player 1", left, deck, logic);
+        playerR = new Player("Player 2", right, deck, logic);
     }
 
     private void createUiItems(){
@@ -65,8 +65,9 @@ public class GameplayWindow {
                 buttonToTitle.setAlignmentX(Component.RIGHT_ALIGNMENT);
                 buttonToTitle.setVisible(true);
                 buttonToTitle.addActionListener(e -> {
-                    if(eventHandler.getPhase() == Phase.BEGIN)
-                        eventHandler.rotation.getFirst().initialize();
+                    if(logic.current_phase == Phase.PICK){
+                        logic.playerRotation.getFirst().initialize();
+                    }
                 });
 
             JLabel powerEffectSymbol = new JLabel();
@@ -114,10 +115,10 @@ public class GameplayWindow {
                 buttonShowCards.setIcon((getImage("deck", 120, 91)));
                 buttonShowCards.setVisible(false);
 
-            JButton buttonNextRound = new JButton("Continue");
-                buttonNextRound.setVisible(false);
+            JButton buttonFinishRound = new JButton("Continue");
+                buttonFinishRound.setVisible(false);
 
-        centerPanel.add(buttonNextRound);
+        centerPanel.add(buttonFinishRound);
         centerPanel.add(buttonShowCards, gbc);
 
             JButton buttonPlayAgain = new JButton("Play Again");
@@ -132,16 +133,16 @@ public class GameplayWindow {
         uiPane.add(upperPanel, BorderLayout.NORTH);
 
         // Link the created components to the eventHandler
-        eventHandler.setButtons(buttonShowCards, buttonNextRound, buttonPlayAgain);
-        eventHandler.setLinks(powerEffectSymbol, message, scoreCard, winningCards);
+        logic.LinkButts(buttonShowCards, buttonFinishRound, buttonPlayAgain);
+        logic.LinkLabs(powerEffectSymbol, message, scoreCard, winningCards);
 
-        styleButton(getGameFont("UI"), 24, buttonNextRound, buttonPlayAgain, buttonToTitle);
+        styleButton(getGameFont("UI"), 24, buttonFinishRound, buttonPlayAgain, buttonToTitle);
         resizeButton(new Dimension(80, 40), buttonToTitle);
-        resizeButton(new Dimension(120, 40), buttonNextRound, buttonPlayAgain);
+        resizeButton(new Dimension(120, 40), buttonFinishRound, buttonPlayAgain);
     }
 
     public void startGame(){
-        eventHandler.preGame(playerL, playerR);
+        logic.PreGame(playerL, playerR);
     }
 }
 
