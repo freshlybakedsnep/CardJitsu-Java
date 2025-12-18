@@ -66,6 +66,20 @@ public class AssetManager {
         fetch("increase", "/assets/increase.png");
         fetch("reverse", "/assets/reverse.png");
 
+        fetch("t01", "/assets/t01.png");
+        fetch("t02", "/assets/t02.png");
+        fetch("t03", "/assets/t03.png");
+        fetch("t04", "/assets/t04.png");
+        fetch("t05", "/assets/t05.png");
+        fetch("t06", "/assets/t06.png");
+        fetch("t07", "/assets/t07.png");
+        fetch("t08", "/assets/t08.png");
+        fetch("t09", "/assets/t09.png");
+        fetch("t10", "/assets/t10.png");
+        fetch("t11", "/assets/t11.png");
+        fetch("t12", "/assets/t12.png");
+        fetch("t13", "/assets/t13.png");
+
         fetch("null", "/assets/null.png");
         fetch("logo", "/assets/logo.png");
         fetch("cardBack", "/assets/cardback.png");

@@ -29,14 +29,16 @@ public class NumberChange extends Card implements PowerCard{
         }else{
             msg = "The next card played by " + recipient.name + (shift>0? " increases": " decreases") + " by " + shift + ".";
         }
-        if(phase != Phase.DUEL) return;
-        if(shift == 0){
-            recipient.playedCard.setNumber(-recipient.playedCard.getNumber());
-            recipient.powerEffect.setToolTipText("Lower card value scores higher.");
-        }else{
-            recipient.playedCard.setNumber(recipient.playedCard.getNumber() + shift);
-            recipient.powerEffect.setIcon((getImage(getKey(this), 65, 65)));
-            recipient.powerEffect.setToolTipText("Card value" + (shift>0? " increased": " decreased") + " by " + shift + ".");
+
+        if (phase == Phase.DUEL) {
+            if (shift == 0) {
+                recipient.playedCard.setNumber(-recipient.playedCard.getNumber());
+                recipient.powerEffect.setToolTipText("Lower card value scores higher.");
+            } else {
+                recipient.playedCard.setNumber(recipient.playedCard.getNumber() + shift);
+                recipient.powerEffect.setIcon((getImage(getKey(this), 65, 65)));
+                recipient.powerEffect.setToolTipText("Card value" + (shift > 0 ? " increased" : " decreased") + " by " + shift + ".");
+            }
         }
     }
 }

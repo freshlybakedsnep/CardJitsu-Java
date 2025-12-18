@@ -31,20 +31,22 @@ class Blockers extends hasTarget implements PowerCard{
     @Override
     public void triggerEffect(Player recipient, Phase phase) {
         msg = "Cannot play %s cards this turn.".formatted(this.target);
-        if(phase != Phase.PICK) return;
-        recipient.inflicted.setIcon((getImage(getKey(this), 90, 90)));
-        recipient.inflicted.setToolTipText(getCardHint());
-        ArrayList<Integer> targets = getApplicableTargets(recipient);
-        for(int x : targets){
-            recipient.hand[x].isBlocked = true;
-            recipient.hand[x].disable();
-            recipient.hand[x].button.setToolTipText("You cannot play this card!");
-            recipient.blockedCards++;
+        if(phase == Phase.DONE) {
+            recipient.inflicted.setIcon((getImage(getKey(this), 90, 90)));
+            recipient.inflicted.setToolTipText(getCardHint());
         }
-        if(recipient.blockedCards == 5){
-            recipient.playedCard = null;
+        if(phase == Phase.PREP){
+            ArrayList<Integer> targets = getApplicableTargets(recipient);
+            for(int x : targets){
+                recipient.hand[x].isBlocked = true;
+                recipient.hand[x].disable();
+                recipient.hand[x].button.setToolTipText("You cannot play this card!");
+                recipient.blockedCards++;
+            }
+            if(recipient.blockedCards == 5){
+                recipient.playedCard = null;
+            }
         }
-
     }
 }
 
@@ -69,11 +71,12 @@ class Morphers extends hasTarget implements PowerCard{
     @Override
     public void triggerEffect(Player recipient, Phase phase) {
         msg = "All %s cards turn into %s cards this turn.".formatted(this.target, Card.types[getType()]);
-        if(phase != Phase.DUEL) return;
-        String type = Card.types[recipient.playedCard.getType()];
-        if (type.equals(target)) {
-            recipient.playedCard.setType(this.getType());
-            recipient.powerEffect.setIcon((getImage(getKey(this), 90, 90)));
+        if(phase == Phase.DUEL) {
+            String type = Card.types[recipient.playedCard.getType()];
+            if (type.equals(target)) {
+                recipient.playedCard.setType(this.getType());
+                recipient.powerEffect.setIcon((getImage(getKey(this), 90, 90)));
+            }
         }
     }
 }
@@ -102,16 +105,17 @@ class Discards extends hasTarget implements PowerCard{
             recipient.inflicted.setToolTipText(null);
         }
 
-        if(phase != Phase.DUEL) return;
-        recipient.inflicted.setIcon((getImage(getKey(this), 90, 90)));
-        recipient.inflicted.setToolTipText(getCardHint());
-        ArrayList<Integer> targets = getApplicableTargets(recipient);
+        if(phase == Phase.DONE) {
+            recipient.inflicted.setIcon((getImage(getKey(this), 90, 90)));
+            recipient.inflicted.setToolTipText(getCardHint());
+            ArrayList<Integer> targets = getApplicableTargets(recipient);
 
-        Collections.shuffle(targets);
-        for(int x : targets){
-            recipient.hand[x].card = null;
-            recipient.hand[x].cardContainer.setVisible(false);
-            if(focus == range.ST) break;
+            Collections.shuffle(targets);
+            for (int x : targets) {
+                recipient.hand[x].card = null;
+                recipient.hand[x].cardContainer.setVisible(false);
+                if (focus == range.ST) break;
+            }
         }
     }
 }

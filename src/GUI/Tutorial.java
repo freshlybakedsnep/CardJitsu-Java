@@ -35,19 +35,19 @@ public class Tutorial {
     };
 
     ImageIcon[][] images = {
-            {},
-            {getImage("change_w", 500, 300)},
-            {getImage("change_s", 500, 300)},
-            {getImage("change_f", 500, 300)},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {getImage("increase", 200, 200), getImage("decrease", 200, 200), getImage("reverse", 200, 200)},
-            {getImage("change_f", 340, 340), getImage("block_w", 180, 180)},
-            {getImage("discard_r", 200, 200), getImage("discard_bs", 180, 180), getImage("discard_s", 200, 200)}
+            {getImage("t01", 500, 340)},
+            {getImage("t02", 500, 340)},
+            {getImage("t03", 500, 340)},
+            {getImage("t04", 500, 340)},
+            {getImage("t05", 500, 340)},
+            {getImage("t06", 500, 340)},
+            {getImage("t07", 500, 340)},
+            {getImage("t08", 500, 340)},
+            {getImage("t09", 500, 340)},
+            {getImage("t10", 500, 340)},
+            {getImage("t11", 500, 340)},
+            {getImage("t12", 500, 340)},
+            {getImage("t13", 500, 340)}
     };
 
     public Tutorial(){
@@ -78,12 +78,13 @@ public class Tutorial {
                 slide.add(l, gbc);
                 gbc.gridy++;
             }
-            JPanel contentBox = new JPanel(new FlowLayout(FlowLayout.CENTER, 5, 0));
+            JPanel contentBox = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 0));
             contentBox.setPreferredSize(new Dimension(500, 340));
             slide.add(contentBox, gbc);
             contentBox.setBackground(Color.orange);
             for(ImageIcon img: images[x]){
                 JLabel imgh = new JLabel(img);
+                imgh.setHorizontalAlignment(SwingConstants.CENTER);
                 contentBox.add(imgh);
             }
 

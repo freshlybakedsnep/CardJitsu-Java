@@ -71,7 +71,7 @@ public class MainWindow {
         // return to main menu
         game.buttonToTitle.addActionListener(e -> {
             scenes.show(mainPanel, "main");
-            buttonContinue.setEnabled(true);
+            buttonContinue.setEnabled(game.logic.current_phase != Phase.OVER);
         });
 
         // save settings

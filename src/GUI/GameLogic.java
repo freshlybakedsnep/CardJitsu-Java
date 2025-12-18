@@ -5,8 +5,7 @@ import javax.swing.*;
 import static GUI.AssetManager.*;
 
 public class GameLogic {
-
-    Phase current_phase = Phase.DONE;
+    Phase current_phase = Phase.OVER;
 
     private Player p1, p2;
     final ArrayList<Player> playerRotation = new ArrayList<>();
@@ -27,10 +26,13 @@ public class GameLogic {
         if(p1.isAffected) activatedPC.triggerEffect(p1, phase);
         if(p2.isAffected) activatedPC.triggerEffect(p2, phase);
 
-        if(!(activatedPC instanceof Discards || activatedPC instanceof Blockers) && current_phase != Phase.DUEL){
-            activePCIndicator.setIcon(getImage(getKey(activatedPC), 90, 90));
-            activePCIndicator.setToolTipText(activatedPC.getCardHint());
+        if(!(activatedPC instanceof Discards || activatedPC instanceof Blockers)){
+            if (current_phase != Phase.DUEL && current_phase != Phase.DONE) {
+                activePCIndicator.setIcon(getImage(getKey(activatedPC), 90, 90));
+                activePCIndicator.setToolTipText(activatedPC.getCardHint());
+            }
         }
+
     }
 
     public void LinkButts(JButton show, JButton finish, JButton load){
@@ -42,6 +44,7 @@ public class GameLogic {
             p2.cardPreview.flipCard(p2.canPlay);
             phaseChange(Phase.DUEL);
             Duel();
+            phaseChange(Phase.DONE);
         });
 
         this.buttonFinish = finish;
@@ -69,6 +72,7 @@ public class GameLogic {
     }
 
     public void Prepare(){
+        phaseChange(Phase.OVER);
         p1.initialize();
         p2.initialize();
         Player winner = !(p1.isWinner || p2.isWinner)? null : p1.isWinner? p1 : p2;
@@ -76,7 +80,6 @@ public class GameLogic {
             phaseChange(Phase.PREP);
             RotateTurn();
         } else {
-            phaseChange(Phase.DONE);
             playerRotation.clear();
             endGameMessage.setText(winner.name + " Wins!");
             endGameMessage.setVisible(true);
@@ -130,7 +133,7 @@ public class GameLogic {
                             ? new Player[] {p1, p2}
                             : new Player[] {p2, p1};
                 }else{
-                    matchDraw();
+                    winner.cardPreview.powerEffect.setEnabled(false);
                     return;
                 }
             }
@@ -152,9 +155,9 @@ public class GameLogic {
     }
 
     private void updateActivatedPC(Player partyA, Player partyB){
-        activatedPC = (partyA.playedCard instanceof PowerCard p) ? p : null;
-        partyA.cardPreview.background.setDisabledIcon(partyA.cardPreview.background.getIcon());
-        partyB.cardPreview.background.setIcon(!(partyB.playedCard instanceof PowerCard) ? null : partyB.cardPreview.background.getDisabledIcon());
+        activatedPC = partyA.playedCard instanceof PowerCard p?  p : null;
+        partyA.cardPreview.powerEffect.setEnabled(true);
+        partyB.cardPreview.powerEffect.setEnabled(false);
 
         if(activatedPC == null) return;
         switch(activatedPC){

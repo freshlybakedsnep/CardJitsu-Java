@@ -21,6 +21,7 @@ public class InteractiveCard {
     JToggleButton button;       // makes the card clickable
     JLabel background;          // holds the border of the card and its power card effect
     JLabel foreground;          // holds the card's type and number
+    JLabel powerEffect;
 
     private final int margin;
     private final int typeIcon;
@@ -68,13 +69,11 @@ public class InteractiveCard {
         };
         background.setOpaque(false);
         background.setBounds(0,0, width, height);
-        background.setHorizontalAlignment(SwingConstants.RIGHT);
-        background.setVerticalAlignment(SwingConstants.TOP);
         background.addPropertyChangeListener("enabled", evt ->  {
             boolean disabled = !(Boolean) evt.getNewValue();
             if (card == null) return;
+            Color c = hex(card.getColor());
             background.setBorder(getBorder(card.getColor(), margin, disabled));
-            background.setIcon((getImage(getKey(card), powIcon, powIcon)));
         });
 
         // setting up placeholders (1)
@@ -96,6 +95,12 @@ public class InteractiveCard {
             foreground.setBackground(b);
         });
 
+        powerEffect = new JLabel();
+        powerEffect.setBounds(0, margin, width-margin, height);
+        powerEffect.setOpaque(false);
+        powerEffect.setHorizontalAlignment(SwingConstants.RIGHT);
+        powerEffect.setVerticalAlignment(SwingConstants.TOP);
+
         // setting up placeholders (2)
         button = new JToggleButton();
         button.setBounds(0,0, width, height);
@@ -107,7 +112,8 @@ public class InteractiveCard {
         // adding the layers of cardFront
         cardFront.add(background, Integer.valueOf(0));
             cardFront.add(foreground, Integer.valueOf(1));
-                cardFront.add(button, Integer.valueOf(2));
+                cardFront.add(powerEffect, Integer.valueOf(2));
+                    cardFront.add(button, Integer.valueOf(3));
 
         // adding each display
         sides.addLayoutComponent(cardFront, "face");
@@ -126,7 +132,7 @@ public class InteractiveCard {
 
         // changing the display's border color and adding the PowerCard information
         background.setBorder(getBorder(card.getColor(), margin, false));
-        background.setIcon((getImage(getKey(card), powIcon, powIcon)));
+        powerEffect.setIcon((getImage(getKey(card), powIcon, powIcon)));
 
         // changing the displayed type and number (and color)
         foreground.setBackground(hex(card.getColor()));
@@ -138,6 +144,7 @@ public class InteractiveCard {
         button.setEnabled(true);
         foreground.setEnabled(true);
         background.setEnabled(true);
+        powerEffect.setEnabled(true);
 
         button.setToolTipText(null);
         if(card instanceof PowerCard p){
@@ -149,6 +156,7 @@ public class InteractiveCard {
         button.setEnabled(false);
         foreground.setEnabled(false);
         background.setEnabled(false);
+        powerEffect.setEnabled(false);
     }
 
     public Card getCard(){
