@@ -83,4 +83,4 @@ The base game has been finished and is running with the intended functionalities
 #12/19/2025:
 - finished the Tutorial pane
 - actually fixed the bug lol, and cleaned a few bits of code all around
-- can now be considered finished... but you cant rename the player names tho. yet.
+- can now be considered finished... yea you cant rename the player names... scrapped feature unless otherwise.
