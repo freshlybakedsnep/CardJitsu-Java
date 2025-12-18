@@ -79,3 +79,8 @@ The base game has been finished and is running with the intended functionalities
   - also added a few updated visuals on it.
 - also fixed how some panes are displayed (previous panes are always the same size, updated panes are now sized depending on the pane's contents)
 - crying cuz im too lazy to finish the tutorial graphics.
+
+#12/19/2025:
+- finished the Tutorial pane
+- actually fixed the bug lol, and cleaned a few bits of code all around
+- can now be considered finished... but you cant rename the player names tho. yet.
