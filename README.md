@@ -69,3 +69,13 @@ The base game has been finished and is running with the intended functionalities
 - redesigned the game's layout and made it more readable.
 - UI elements have been updated to make it feel more interactive and pleasing to look at.
 - not really much, just more UI changes.
+
+#12/17/2025:
+- optimized code to allow faster loading times by cacheing new resized images and loading already resized images.
+- a functioning TDD code... finally xD.
+- fixed a bug that caused the previous round's power card icon to display to a new round when a normal card was used.
+- added more clicks when continuing a game (hiding the current player's deck when returning to menu and requiring to click the start button again)
+- renamed "How to Play" to "Tutorial"
+  - also added a few updated visuals on it.
+- also fixed how some panes are displayed (previous panes are always the same size, updated panes are now sized depending on the pane's contents)
+- crying cuz im too lazy to finish the tutorial graphics.
