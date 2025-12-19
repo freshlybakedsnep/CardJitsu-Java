@@ -1,11 +1,11 @@
 package GUI;
 
-import static GUI.AssetManager.getImage;
-import static GUI.AssetManager.getKey;
+import static GUI.AssetManager.GetImage;
+import static GUI.AssetManager.GetKey;
 
 public class NumberChange extends Card implements PowerCard{
     String msg = "Lower numbers score higher next turn.";
-    int shift = 0;
+    public int shift = 0;
     // shift = 0, invert to negative
 
     public void changeShift(int shift){
@@ -36,7 +36,7 @@ public class NumberChange extends Card implements PowerCard{
                 recipient.powerEffect.setToolTipText("Lower card value scores higher.");
             } else {
                 recipient.playedCard.setNumber(recipient.playedCard.getNumber() + shift);
-                recipient.powerEffect.setIcon((getImage(getKey(this), 65, 65)));
+                recipient.powerEffect.setIcon((GetImage(GetKey(this), 65, 65)));
                 recipient.powerEffect.setToolTipText("Card value" + (shift > 0 ? " increased" : " decreased") + " by " + shift + ".");
             }
         }

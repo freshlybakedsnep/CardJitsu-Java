@@ -28,7 +28,7 @@ public class GameLogic {
 
         if(!(activatedPC instanceof Discards || activatedPC instanceof Blockers)){
             if (current_phase != Phase.DUEL && current_phase != Phase.DONE) {
-                activePCIndicator.setIcon(getImage(getKey(activatedPC), 90, 90));
+                activePCIndicator.setIcon(GetImage(GetKey(activatedPC), 90, 90));
                 activePCIndicator.setToolTipText(activatedPC.getCardHint());
             }
         }
@@ -138,7 +138,7 @@ public class GameLogic {
                     return;
                 }
             }
-            if(r) party[0].powerEffect.setIcon(getImage(getKey(activatedPC), 90, 90));
+            if(r) party[0].powerEffect.setIcon(GetImage(GetKey(activatedPC), 90, 90));
             updateActivatedPC(party[0], party[1]);
         }
     }

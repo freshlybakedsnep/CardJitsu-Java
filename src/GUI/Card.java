@@ -1,8 +1,8 @@
 package GUI;
 
 public class Card implements Cloneable{
-    static final String[] colors = {"red", "blue", "yellow", "green", "orange", "purple"};
-    static final String[] types = {"fire", "snow", "water"};
+    public static final String[] colors = {"red", "blue", "yellow", "green", "orange", "purple"};
+    public static final String[] types = {"fire", "snow", "water"};
     // 1-fire, 2-snow, 3-water
 
     private int type;

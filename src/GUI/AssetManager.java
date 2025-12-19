@@ -16,19 +16,24 @@ import java.util.Map;
 import java.util.Objects;
 
 public class AssetManager {
-    private static final Map<String, BufferedImage> RAW_IMG = new HashMap<>();
-    private static final Map<String, ImageIcon> GEN_IMG = new HashMap<>();
+    // basically just using dictionaries to store our raw assets (program start) and cached assets (runtime)
 
+    // preloaded
+    private static final Map<String, BufferedImage> RAW_IMG = new HashMap<>();
+    private static final Map<String, Font> fonts = new HashMap<>();
     private static final Map<String, Color> COLORS = new HashMap<>();
+
+    // on-request
+    private static final Map<String, ImageIcon> GEN_IMG = new HashMap<>();
     private static final Map<String, Border> BORDERS = new HashMap<>();
 
-    private static final Map<String, Font> fonts = new HashMap<>();
-
+    // just a fixed string colors and associated HexMe values
     private static final String[][] cols = {
             {"red", "blue", "yellow", "green", "orange", "purple"},
             {"#e23c26", "#1148a1", "#fbeb2d", "#61b946", "#f7952b", "#a399ca"}
     };
 
+    // static initializer
     static {
         fetch("deck", "/assets/deck.png");
 
@@ -94,6 +99,8 @@ public class AssetManager {
         patch("Modern", "/assets/Helvetica.ttf");
     }
 
+    // attempts to source assets, then puts it into dictionary
+    // method names were arbitrarily decided lmao
     private static void fetch(String item, String path){
         try{
             RAW_IMG.put(item, ImageIO.read(Objects.requireNonNull(AssetManager.class.getResource(path))));
@@ -111,7 +118,9 @@ public class AssetManager {
         }
     }
 
-    public static Border getBorder(String key, int margin, boolean disabled){
+    // attempts to return a border from any already existing ones,
+    // if it cannot, create it and store it so that it doesn't need to be created again
+    public static Border GetBorder(String key, int margin, boolean disabled){
         String cacheKey = key + ':' + margin + ':' + disabled;
         Border cached = BORDERS.get(cacheKey);
         if(cached != null){
@@ -128,6 +137,7 @@ public class AssetManager {
         return bor;
     }
 
+    // basically just a method that returns a desaturated version of the color provided
     public static Color desaturate(Color c) {
         float[] hsb = Color.RGBtoHSB(
                 c.getRed(),
@@ -142,8 +152,9 @@ public class AssetManager {
         return Color.getHSBColor(hsb[0], hsb[1], hsb[2]);
     }
 
-    public static ImageIcon getImage(String key, int maxW, int maxH){
-
+    // same logic as GetBorder, but with images,
+    // in addition to resizing it prior to storing and returning it as an Icon ready for use
+    public static ImageIcon GetImage(String key, int maxW, int maxH){
         String cacheKey = key + maxW + 'x' + maxH;
         ImageIcon cached = GEN_IMG.get(cacheKey);
         if (cached != null){
@@ -158,6 +169,7 @@ public class AssetManager {
         return icon;
     }
 
+    // resizes images by logarithmic steps until it fits, then resize to match required dimensions
     private static BufferedImage scaleImage(BufferedImage src, int maxW, int maxH){
         int currW = src.getWidth();
         int currH = src.getHeight();
@@ -192,15 +204,19 @@ public class AssetManager {
         return scaled;
     }
 
-    public static Color hex(String key){
+    // gets the color object of the string provided
+    public static Color HexMe(String key){
         return COLORS.getOrDefault(key, Color.white);
     }
 
+    // same as above but with font
     public static Font getGameFont(String key){
         return fonts.get(key);
     }
 
-    public static String getKey(Object card){
+    // constructs the string key from the object provided
+    public static String GetKey(Object card){
+        // uses StringBuilder as it is dynamically updated from all its characteristics
         StringBuilder key = new StringBuilder();
 
         key.append (switch(card){
@@ -227,6 +243,7 @@ public class AssetManager {
         return key.toString();
     }
 
+    // overloading methods + method chaining since only certain values are modified (== is defaulted unless otherwise)
     public static void styleButton(Font font, int size, AbstractButton... buttons){
         for(AbstractButton button : buttons) {
             styleButton(font, size, 4, button.getBackground(), button.getForeground(),button);
@@ -255,8 +272,9 @@ public class AssetManager {
             else button.setMargin(new Insets(0,0, elevation,0));
         });
 
-
-
+        // alters the look and feel of our button
+        // essentially a generic button feel regardless of it being a simple button or jtoggle,
+        // as long as it is run with this method
         button.setUI(new BasicButtonUI(){
             @Override
             public void paint(Graphics g, JComponent c) {
@@ -320,12 +338,17 @@ public class AssetManager {
         });
     }
 
+    // just resizes whatever buttons are passed
+    // uses varargs so that it can accommodate any number of buttons, reducing code redundancy
     public static void resizeButton(Dimension size, AbstractButton... buttons){
         for(AbstractButton button : buttons){
             button.setMaximumSize(size);
             button.setPreferredSize(size);
         }
     }
+
+    // uses nested classes since it is only ever run when we need to use this AssetManager class
+    // basically to create the custom look and feel of our tabs
     public static class CustomWindow extends JPanel{
         @Override
         public Dimension getPreferredSize(){
@@ -344,7 +367,6 @@ public class AssetManager {
             g2.setColor(new Color(5, 84, 153));
             g2.setStroke(new BasicStroke(10));
             g2.draw(roundRect);
-
             g2.dispose();
         }
 
@@ -359,6 +381,7 @@ public class AssetManager {
         }
     }
 
+    // just draws a rounded border around our object
     public static class RoundedBorder implements Border{
         private final int thickness;
         private final Color color;

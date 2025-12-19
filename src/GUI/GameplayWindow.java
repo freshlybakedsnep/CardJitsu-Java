@@ -5,21 +5,25 @@ import java.awt.*;
 
 import static GUI.AssetManager.*;
 
+// TLDR, this just handles the sectioning of our GameScreen
 public class GameplayWindow {
 
+    // makes it easier to link through buttons and other ui elements that are not native to this class
     final GameLogic logic;
     final private Player playerL, playerR;
+    final CardPool deck = new CardPool();
 
+    // sectioning our screen to left and right
     PlayerField left, right;
     JLayeredPane screens = new JLayeredPane();
 
-    // Pause menu, how to play, etc.
+    // sectioning z-axis layers
     JPanel uiPane = new JPanel();
     JPanel cardsPane = new JPanel(new BorderLayout(0,0));
     JPanel scorePane = new JPanel(new BorderLayout(0,0));
 
+    // same principles as earlier, but opposite implementation as this button is required to be accessed from outside the class' scope
     JButton buttonToTitle;
-    CardPool deck = new CardPool();
 
     public GameplayWindow(){
         logic = new GameLogic();
@@ -49,6 +53,7 @@ public class GameplayWindow {
         playerR = new Player("Player 2", right, deck, logic);
     }
 
+    // yeah, not adding much comments as this bit is just to add in elements of our sections
     private void createUiItems(){
         uiPane.setLayout(new BorderLayout());
         uiPane.setOpaque(false);
@@ -112,7 +117,7 @@ public class GameplayWindow {
                 resizeButton(new Dimension(150, 130), buttonShowCards);
                 buttonShowCards.setVerticalAlignment(SwingConstants.TOP);
                 buttonShowCards.setVerticalTextPosition(SwingConstants.BOTTOM);
-                buttonShowCards.setIcon((getImage("deck", 120, 91)));
+                buttonShowCards.setIcon((GetImage("deck", 120, 91)));
                 buttonShowCards.setVisible(false);
 
             JButton buttonFinishRound = new JButton("Continue");
@@ -141,7 +146,7 @@ public class GameplayWindow {
         resizeButton(new Dimension(120, 40), buttonFinishRound, buttonPlayAgain);
     }
 
-    public void startGame(){
+    public void StartGame(){
         logic.PreGame(playerL, playerR);
     }
 }

@@ -43,7 +43,7 @@ public class InteractiveCard {
         cardContainer.setOpaque(false);
 
         // creating the cardBack display
-        JLabel cardBack = new JLabel((AssetManager.getImage("cardBack", width, height)));
+        JLabel cardBack = new JLabel((AssetManager.GetImage("cardBack", width, height)));
 
         // JLayeredPane to for layering each component
         JLayeredPane cardFront = new JLayeredPane();
@@ -72,8 +72,7 @@ public class InteractiveCard {
         background.addPropertyChangeListener("enabled", evt ->  {
             boolean disabled = !(Boolean) evt.getNewValue();
             if (card == null) return;
-            Color c = hex(card.getColor());
-            background.setBorder(getBorder(card.getColor(), margin, disabled));
+            background.setBorder(GetBorder(card.getColor(), margin, disabled));
         });
 
         // setting up placeholders (1)
@@ -88,7 +87,7 @@ public class InteractiveCard {
         foreground.addPropertyChangeListener("enabled", evt ->  {
             boolean disabled = !(Boolean) evt.getNewValue();
             if (card == null) return;
-            Color c = hex(card.getColor());
+            Color c = HexMe(card.getColor());
             Color b = disabled
                     ? desaturate(c)
                     : c;
@@ -131,13 +130,13 @@ public class InteractiveCard {
         powerEffect.setToolTipText(card instanceof PowerCard p ? p.getCardHint() : null);
 
         // changing the display's border color and adding the PowerCard information
-        background.setBorder(getBorder(card.getColor(), margin, false));
-        powerEffect.setIcon((getImage(getKey(card), powIcon, powIcon)));
+        background.setBorder(GetBorder(card.getColor(), margin, false));
+        powerEffect.setIcon((GetImage(GetKey(card), powIcon, powIcon)));
 
         // changing the displayed type and number (and color)
-        foreground.setBackground(hex(card.getColor()));
+        foreground.setBackground(HexMe(card.getColor()));
         foreground.setText(Integer.toString(card.getNumber()));
-        foreground.setIcon((getImage(Card.types[card.getType()], typeIcon, typeIcon)));
+        foreground.setIcon((GetImage(Card.types[card.getType()], typeIcon, typeIcon)));
     }
 
     public void enable(){

@@ -5,8 +5,8 @@ import java.awt.*;
 import java.awt.event.ItemEvent;
 import java.util.*;
 
-import static GUI.AssetManager.getImage;
-import static GUI.AssetManager.hex;
+import static GUI.AssetManager.GetImage;
+import static GUI.AssetManager.HexMe;
 
 public class Player{
     static class ScoreTracker {
@@ -25,9 +25,9 @@ public class Player{
         public ScoreCard(Card card){
             col = card.getColor();
             sc.setPreferredSize(new Dimension(75,75));
-            sc.setBackground(hex(card.getColor()));
+            sc.setBackground(HexMe(card.getColor()));
             sc.setOpaque(true);
-            sc.setIcon((getImage(Card.types[card.getType()], 65, 65)));
+            sc.setIcon((GetImage(Card.types[card.getType()], 65, 65)));
             sc.setBorder(BorderFactory.createMatteBorder(5,5,5,5, Color.white));
         }
     }
@@ -44,7 +44,7 @@ public class Player{
     boolean isAffected,
             isWinner,
             canPlay;
-    InteractiveCard cardPreview = new InteractiveCard(2.5);
+    InteractiveCard cardPreview;
     InteractiveCard[] hand = new InteractiveCard[5];
     Card playedCard;
     int blockedCards;

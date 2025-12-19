@@ -2,8 +2,8 @@ package GUI;
 
 import java.util.ArrayList;
 
-public class hasTarget extends Card{
-    protected String target;
+public class hasTarget extends Card {
+    public String target;
     public void setTarget(String target){
         this.target = target;
     }
