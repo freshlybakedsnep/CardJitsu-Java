@@ -66,7 +66,7 @@ public class Settings {
         buttonSave = new JButton("Save");
             styleButton(getGameFont("UI"), 24, new Color(2, 128, 204), new Color(5, 84, 153), buttonSave);
             resizeButton(new Dimension(80, 40), buttonSave);
-            buttonSave.addActionListener(e-> deck.updateTotalPower());
+            buttonSave.addActionListener(e-> deck.UpdateTotalPower());
 
         gbc.insets = new Insets(20, 20, 0, 20);
         window.add(pane, gbc); gbc.gridy++;

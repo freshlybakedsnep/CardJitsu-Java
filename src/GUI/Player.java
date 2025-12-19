@@ -98,7 +98,7 @@ public class Player{
         blockedCards = 0;
         for(InteractiveCard card : hand){
             if(card.card == null){
-                Card c = deck.draw();
+                Card c = deck.Draw();
                 card.setCard(c);
             }
             card.cardContainer.setVisible(true);

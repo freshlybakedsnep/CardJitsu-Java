@@ -2,7 +2,7 @@ package GUI;
 import java.util.*;
 
 public class CardPool{
-    Random r = new Random();
+    private final Random r = new Random();
     int baseMin = 2, baseMax = 8, powCMin = 9, powCMax = 12;
     int totalPower;
     double normalCardRate = 0.9;
@@ -115,7 +115,7 @@ public class CardPool{
         cards.add(discardElement);
         cards.add(discardColorRandom);
         cards.add(discardColorAll);
-        updateTotalPower();
+        UpdateTotalPower();
     }
 
     private Deck getDeck(){
@@ -134,7 +134,7 @@ public class CardPool{
         return normal;
     }
 
-    public void updateTotalPower(){
+    public void UpdateTotalPower(){
         totalPower = 0;
         for(Deck deck : cards){
             if(deck.isActive){
@@ -144,7 +144,7 @@ public class CardPool{
         pcEnabled = (totalPower != 0);
     }
 
-    public Card draw(){
+    public Card Draw(){
         ArrayList<Card> deck = getDeck().cards;
         return deck.get(r.nextInt(0, deck.size())).clone();
     }
