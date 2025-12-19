@@ -58,7 +58,8 @@ public class Player{
         this.logic = logic;
         this.field = field;
         this.deck = deck;
-        setName(name);
+        this.field.name.setText(name);
+        this.name = name;
 
         scores[0] = new ScoreTracker();
         scores[1] = new ScoreTracker();
@@ -91,11 +92,6 @@ public class Player{
 
         cardPreview = field.previewCard;
         cardPreview.button.addActionListener(e -> returnCard());
-    }
-
-    public void setName(String name){
-        this.field.name.setText(name);
-        this.name = name;
     }
 
     public void drawHand(){
@@ -239,7 +235,7 @@ public class Player{
         }
     }
 
-    public void newPlayer(String pname){
+    public void newPlayer(){
         for(int x=0; x<3; x++){
             scores[x].uniqueColors.clear();
             scores[x].byColor.clear();
@@ -253,6 +249,5 @@ public class Player{
         }
         field.inflicted.setIcon(null);
         isWinner = false;
-        setName(pname);
     }
 }

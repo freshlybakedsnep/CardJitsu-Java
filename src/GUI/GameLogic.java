@@ -94,6 +94,7 @@ public class GameLogic {
             phaseChange(Phase.PICK);
             playerRotation.getFirst().turnStart();
         }else{
+            phaseChange(Phase.PREP);
             buttonShow.setVisible(true);
         }
     }
@@ -197,8 +198,8 @@ public class GameLogic {
 
         activatedPC = null;
 
-        p1.newPlayer(p1.name);
-        p2.newPlayer(p2.name);
+        p1.newPlayer();
+        p2.newPlayer();
 
         randomizeOrder();
         Prepare();

@@ -128,7 +128,7 @@ public class InteractiveCard {
     public void setCard(Card card){
         this.card = card;
 
-        button.setToolTipText(card instanceof PowerCard p ? p.getCardHint() : null);
+        powerEffect.setToolTipText(card instanceof PowerCard p ? p.getCardHint() : null);
 
         // changing the display's border color and adding the PowerCard information
         background.setBorder(getBorder(card.getColor(), margin, false));
@@ -146,10 +146,7 @@ public class InteractiveCard {
         background.setEnabled(true);
         powerEffect.setEnabled(true);
 
-        button.setToolTipText(null);
-        if(card instanceof PowerCard p){
-            button.setToolTipText(p.getCardHint());
-        }
+        powerEffect.setToolTipText(card instanceof PowerCard p ? p.getCardHint() : null);
     }
 
     public void disable(){
