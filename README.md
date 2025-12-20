@@ -87,4 +87,5 @@ The base game has been finished and is running with the intended functionalities
 
 #12/20/2025:
 - added comments
+- TDD now separated as its own module.
 - Output will can be considered finished.
