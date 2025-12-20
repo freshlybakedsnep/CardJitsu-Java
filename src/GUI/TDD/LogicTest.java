@@ -59,7 +59,7 @@ class LogicTest {
     @Test
     void testMorph(){
         morpher.setType(1);
-        morpher.setTarget("snow");
+        morpher.GetTarget("snow");
         Card victim = fire2red.clone();
         assertEquals(-1, Logic.byType(victim, water2red));
         Logic.testMorph(morpher, victim);
@@ -67,14 +67,14 @@ class LogicTest {
 
 
         morpher.setType(2);
-        morpher.setTarget("water");
+        morpher.GetTarget("water");
         victim = snow2red.clone();
         assertEquals(-1, Logic.byType(victim, fire2red));
         Logic.testMorph(morpher, victim);
         assertEquals(1, Logic.byType(victim, fire2red));
 
         morpher.setType(0);
-        morpher.setTarget("fire");
+        morpher.GetTarget("fire");
         victim = water2red.clone();
         assertEquals(-1, Logic.byType(victim, snow2red));
         Logic.testMorph(morpher, victim);

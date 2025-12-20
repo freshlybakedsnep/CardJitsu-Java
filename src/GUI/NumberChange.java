@@ -18,12 +18,12 @@ public class NumberChange extends Card implements PowerCard{
     }
 
     @Override
-    public String getCardHint() {
+    public String GetCardHint() {
         return msg;
     }
 
     @Override
-    public void triggerEffect(Player recipient, Phase phase) {
+    public void TriggerEffect(Player recipient, Phase phase) {
         if(shift == 0) {
             msg = "Lower numbers score higher this turn.";
         }else{
@@ -33,11 +33,11 @@ public class NumberChange extends Card implements PowerCard{
         if (phase == Phase.DUEL) {
             if (shift == 0) {
                 recipient.playedCard.setNumber(-recipient.playedCard.getNumber());
-                recipient.powerEffect.setToolTipText("Lower card value scores higher.");
+                recipient.pcCardAffected.setToolTipText("Lower card value scores higher.");
             } else {
                 recipient.playedCard.setNumber(recipient.playedCard.getNumber() + shift);
-                recipient.powerEffect.setIcon((GetImage(GetKey(this), 65, 65)));
-                recipient.powerEffect.setToolTipText("Card value" + (shift > 0 ? " increased" : " decreased") + " by " + shift + ".");
+                recipient.pcCardAffected.setIcon((GetImage(GetKey(this), 65, 65)));
+                recipient.pcCardAffected.setToolTipText("Card value" + (shift > 0 ? " increased" : " decreased") + " by " + shift + ".");
             }
         }
     }

@@ -2,15 +2,17 @@ package GUI;
 
 public class Card implements Cloneable{
     public static final String[] colors = {"red", "blue", "yellow", "green", "orange", "purple"};
-    public static final String[] types = {"fire", "snow", "water"};
     // 1-fire, 2-snow, 3-water
+    public static final String[] types = {"fire", "snow", "water"};
 
     private int type;
     private int number;
     private String color;
 
+    // to allow method overloading
     public Card(){}
 
+    // overloaded basically just for our TDD
     public Card(int type, int number, String color){
         this.number = number;
         this.type = type;
@@ -37,6 +39,7 @@ public class Card implements Cloneable{
         return color;
     }
 
+    // creates a clone of any card object
     @Override public Card clone(){
         try {
             return (Card) super.clone();

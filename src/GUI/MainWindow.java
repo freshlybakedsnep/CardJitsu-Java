@@ -13,21 +13,21 @@ public class MainWindow {
     private final Settings settings;
     private final Tutorial tutorial;
 
-    // Cardlayout to hold all our scenes (Main Menu/Title Screen and Game Screen)
-    CardLayout scenes = new CardLayout();
-    // mainPanel just holds our cardlayout
-    JPanel mainPanel = new JPanel(scenes);
+    // Card layout to hold all our scenes (Main Menu/Title Screen and Game Screen)
+    private final CardLayout scenes = new CardLayout();
+    // mainPanel just holds our card layout
+    private final JPanel mainPanel = new JPanel(scenes);
 
     // creating sections >> indents for hierarchy
     // JLayeredPane to structure the z-axis of windows with the titleMenu at the back and opened tabs (titleTabs) at the front
-    JLayeredPane titleScreen = new JLayeredPane();
-        JPanel titleMenu = new JPanel();
-        JPanel titleTabs = new JPanel();
-        CardLayout tabs = new CardLayout();
-            JPanel tabHolder = new JPanel(tabs);
+    private final JLayeredPane titleScreen = new JLayeredPane();
+        private final JPanel titleMenu = new JPanel();
+        private final JPanel titleTabs = new JPanel();
+        private final CardLayout tabs = new CardLayout();
+            private final JPanel tabHolder = new JPanel(tabs);
 
     // the screen where the game runs
-    GameplayWindow game = new GameplayWindow();
+    private final GameplayWindow game = new GameplayWindow();
 
     // assigning the screens
     public MainWindow(){

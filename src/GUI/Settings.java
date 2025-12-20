@@ -11,12 +11,16 @@ import static GUI.AssetManager.*;
 
 public class Settings {
     JPanel window = new AssetManager.CustomWindow();
+
+    // saves the changes made and 'closes' the panel
     JButton buttonSave;
 
+    // creating GUI components and alignments
     public Settings(CardPool deck){
         JPanel pane = new JPanel(new GridBagLayout());
             pane.setOpaque(false);
 
+        // control placements of components
         GridBagConstraints gbc = new GridBagConstraints();
             gbc.anchor = GridBagConstraints.WEST;
             gbc.gridx = gbc.gridy = 0;
@@ -74,10 +78,15 @@ public class Settings {
         window.add(buttonSave, gbc);
     }
 
-    static class PowerCardSettings {
-        JToggleButton toggle;
-        JFormattedTextField field;
+    // a strip for each power card variant
+    private static class PowerCardSettings {
         JPanel panel = new JPanel();
+
+        // whether the variant is active in gameplay
+        JToggleButton toggle;
+
+        // the weight
+        JFormattedTextField field;
 
         public PowerCardSettings(CardPool.Deck deck){
             panel.setPreferredSize(new Dimension(720, 40));

@@ -233,8 +233,8 @@ public class AssetManager {
             default -> "null";
         });
 
-        if(card instanceof hasTarget x){
-            key.append("_").append(x.getTarget().substring(0, 1).toLowerCase());
+        if(card instanceof Targeting x){
+            key.append("_").append(x.GetTarget().substring(0, 1).toLowerCase());
         }
         if(card instanceof Discards d && d.focus == Discards.range.AOE){
             key.append("s");

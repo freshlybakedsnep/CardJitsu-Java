@@ -5,36 +5,36 @@ import java.util.ArrayList;
 import static GUI.AssetManager.GetImage;
 import static GUI.AssetManager.GetKey;
 
-public class Blockers extends hasTarget implements PowerCard{
+public class Blockers extends Targeting implements PowerCard{
     String msg;
 
     @Override
-    public String getCardHint() {
+    public String GetCardHint() {
         return msg;
     }
 
-    @Override public void setTarget(String target) {
+    @Override public void GetTarget(String target) {
         this.target = switch(target){
             case "fire" -> "snow";
             case "snow" -> "water";
             case "water" -> "fire";
             default -> "";
         };
-        msg = "Blocks your opponent from playing %s cards next turn.".formatted(getTarget());
+        msg = "Blocks your opponent from playing %s cards next turn.".formatted(GetTarget());
     }
 
     @Override
-    public void triggerEffect(Player recipient, Phase phase) {
+    public void TriggerEffect(Player recipient, Phase phase) {
         msg = "Cannot play %s cards this turn.".formatted(this.target);
         if(phase == Phase.DONE) {
-            recipient.inflicted.setIcon((GetImage(GetKey(this), 90, 90)));
-            recipient.inflicted.setToolTipText(getCardHint());
+            recipient.pcHandAffected.setIcon((GetImage(GetKey(this), 90, 90)));
+            recipient.pcHandAffected.setToolTipText(GetCardHint());
         }
-        if(phase == Phase.PREP){
-            ArrayList<Integer> targets = getApplicableTargets(recipient);
+        if(phase == Phase.IDLE){
+            ArrayList<Integer> targets = GetApplicableTargets(recipient);
             for(int x : targets){
                 recipient.hand[x].isBlocked = true;
-                recipient.hand[x].disable();
+                recipient.hand[x].Disable();
                 recipient.hand[x].button.setToolTipText("You cannot play this card!");
                 recipient.blockedCards++;
             }

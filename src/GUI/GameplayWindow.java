@@ -9,21 +9,19 @@ import static GUI.AssetManager.*;
 public class GameplayWindow {
 
     // makes it easier to link through buttons and other ui elements that are not native to this class
-    final GameLogic logic;
-    final private Player playerL, playerR;
-    final CardPool deck = new CardPool();
+    public final GameLogic logic;
+    private final Player playerL, playerR;
+    public final CardPool deck = new CardPool();
 
-    // sectioning our screen to left and right
-    PlayerField left, right;
-    JLayeredPane screens = new JLayeredPane();
+    public JLayeredPane screens = new JLayeredPane();
 
     // sectioning z-axis layers
-    JPanel uiPane = new JPanel();
-    JPanel cardsPane = new JPanel(new BorderLayout(0,0));
-    JPanel scorePane = new JPanel(new BorderLayout(0,0));
+    final JPanel uiPane = new JPanel();
+    final JPanel cardsPane = new JPanel(new BorderLayout(0,0));
+    final JPanel scorePane = new JPanel(new BorderLayout(0,0));
 
     // same principles as earlier, but opposite implementation as this button is required to be accessed from outside the class' scope
-    JButton buttonToTitle;
+    public JButton buttonToTitle;
 
     public GameplayWindow(){
         logic = new GameLogic();
@@ -37,8 +35,9 @@ public class GameplayWindow {
             screens.add(cardsPane, Integer.valueOf(1));         // where most shit happens
                 screens.add(uiPane, Integer.valueOf(2));        // some stuff that needs to be on top (like menu screens)
 
-        left = new PlayerField(new FlowLayout(FlowLayout.LEFT));
-        right = new PlayerField(new FlowLayout(FlowLayout.RIGHT));
+        // sectioning our screen to left and right
+        PlayerField left = new PlayerField(new FlowLayout(FlowLayout.LEFT));
+        PlayerField right = new PlayerField(new FlowLayout(FlowLayout.RIGHT));
 
         cardsPane.add(left.field, BorderLayout.WEST);
         cardsPane.add(right.field, BorderLayout.EAST);
@@ -71,7 +70,7 @@ public class GameplayWindow {
                 buttonToTitle.setVisible(true);
                 buttonToTitle.addActionListener(e -> {
                     if(logic.current_phase == Phase.PICK){
-                        logic.playerRotation.getFirst().initialize();
+                        logic.playerRotation.getFirst().Initialize();
                     }
                 });
 

@@ -6,16 +6,16 @@ import java.util.Collections;
 import static GUI.AssetManager.GetImage;
 import static GUI.AssetManager.GetKey;
 
-public class Discards extends hasTarget implements PowerCard{
+public class Discards extends Targeting implements PowerCard{
     public enum range {ST, AOE}
     range focus;
 
-    public void setFocus(range f){
+    public void SetFocus(range f){
         focus = f;
     }
 
     @Override
-    public String getCardHint() {
+    public String GetCardHint() {
         return "Removes %s %s card%s from your opponent's hand.".formatted(
                 focus == range.ST? "a random" : "all",
                 this.target,
@@ -24,16 +24,16 @@ public class Discards extends hasTarget implements PowerCard{
     }
 
     @Override
-    public void triggerEffect(Player recipient, Phase phase) {
-        if(phase == Phase.PREP){
-            recipient.inflicted.setIcon(null);
-            recipient.inflicted.setToolTipText(null);
+    public void TriggerEffect(Player recipient, Phase phase) {
+        if(phase == Phase.IDLE){
+            recipient.pcHandAffected.setIcon(null);
+            recipient.pcHandAffected.setToolTipText(null);
         }
 
         if(phase == Phase.DONE) {
-            recipient.inflicted.setIcon((GetImage(GetKey(this), 90, 90)));
-            recipient.inflicted.setToolTipText(getCardHint());
-            ArrayList<Integer> targets = getApplicableTargets(recipient);
+            recipient.pcHandAffected.setIcon((GetImage(GetKey(this), 90, 90)));
+            recipient.pcHandAffected.setToolTipText(GetCardHint());
+            ArrayList<Integer> targets = GetApplicableTargets(recipient);
 
             Collections.shuffle(targets);
             for (int x : targets) {

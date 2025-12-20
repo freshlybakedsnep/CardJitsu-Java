@@ -7,14 +7,17 @@ import java.awt.*;
 import static GUI.AssetManager.*;
 
 public class PlayerField{
-    JPanel field, scorer, cards;
-    JLabel name, pcIndicator, inflicted;
-    JButton start, lock;
+    // GUI components
+    public JPanel field, scorer, cards;
+    public JLabel name, cardAffected, handAffected;
+    public JButton start, lock;
 
-    Stack[] scoreStack = new Stack[3];
-    InteractiveCard[] playerCards = new InteractiveCard[5];
-    InteractiveCard previewCard = new InteractiveCard(2.5);
+    // creates components required for gameplay
+    public Stack[] scoreStack = new Stack[3];
+    public InteractiveCard[] playerCards = new InteractiveCard[5];
+    public InteractiveCard cardPreview = new InteractiveCard(2.5);
 
+    // tldr: this just simply creates the GUI elements
     public PlayerField(FlowLayout orientation){
         field = new JPanel(new BorderLayout());
             field.setOpaque(false);
@@ -32,17 +35,17 @@ public class PlayerField{
                     ig.gridx = ig.gridy = 0; ig.anchor = GridBagConstraints.CENTER;
 
                 lock = new JButton("Lock Card");
-                pcIndicator = new JLabel();
-                    pcIndicator.setPreferredSize(new Dimension(195, 90));
-                    pcIndicator.setHorizontalTextPosition(SwingConstants.CENTER);
-                    pcIndicator.setHorizontalAlignment(SwingConstants.CENTER);
-                    pcIndicator.setOpaque(false);
+                cardAffected = new JLabel();
+                    cardAffected.setPreferredSize(new Dimension(195, 90));
+                    cardAffected.setHorizontalTextPosition(SwingConstants.CENTER);
+                    cardAffected.setHorizontalAlignment(SwingConstants.CENTER);
+                    cardAffected.setOpaque(false);
 
                 previewGroup.add(lock, ig);
-                previewGroup.add(pcIndicator, ig);
+                previewGroup.add(cardAffected, ig);
                 ig.gridy++;
                 ig.insets = new Insets(0,0,40,0);
-                previewGroup.add(previewCard.cardContainer, ig);
+                previewGroup.add(cardPreview.cardContainer, ig);
 
             areas.add(previewGroup, gbc); gbc.gridy++;
             gbc.anchor = GridBagConstraints.WEST;
@@ -67,10 +70,10 @@ public class PlayerField{
                         cards.setBounds(0, 0, 410, 88);
                         cards.setOpaque(false);
 
-                        inflicted = new JLabel();
-                            inflicted.setPreferredSize(new Dimension(90, 200));
-                            inflicted.setVerticalTextPosition(SwingConstants.TOP);
-                            inflicted.setVerticalAlignment(SwingConstants.TOP);
+                        handAffected = new JLabel();
+                            handAffected.setPreferredSize(new Dimension(90, 200));
+                            handAffected.setVerticalTextPosition(SwingConstants.TOP);
+                            handAffected.setVerticalAlignment(SwingConstants.TOP);
 
                         for(int x=0; x<5; x++){
                             playerCards[x] = new InteractiveCard(1);
@@ -90,9 +93,9 @@ public class PlayerField{
 
                 if(orientation.getAlignment() == FlowLayout.LEFT){
                     handSection.add(cardLayers);
-                    handSection.add(inflicted);
+                    handSection.add(handAffected);
                 }else{
-                    handSection.add(inflicted);
+                    handSection.add(handAffected);
                     handSection.add(cardLayers);
                 }
             areas.add(handSection, gbc);
@@ -112,8 +115,10 @@ public class PlayerField{
         }
     }
 
-    static class Stack{
+    // static class for GUI version of score tracker, for each element
+    public static class Stack{
         JLayeredPane container;
+        // to mimic the scorecard being stacked
         int depth;
 
         public Stack(){
