@@ -19,7 +19,6 @@ import java.util.Objects;
 
 public class AssetManager {
     // basically just using dictionaries to store our raw assets (program start) and cached assets (runtime)
-
     // preloaded
     private static final Map<String, BufferedImage> RAW_IMG = new HashMap<>();
     private static final Map<String, Font> fonts = new HashMap<>();
