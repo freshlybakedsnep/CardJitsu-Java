@@ -1,8 +1,11 @@
-package GUI;
+package GUI.Behaviors;
 
 import java.util.*;
 import javax.swing.*;
-import static GUI.AssetManager.*;
+import GUI.CardVariants.*;
+import GUI.Player;
+
+import static GUI.Behaviors.AssetManager.*;
 
 public class GameLogic {
 
@@ -22,13 +25,13 @@ public class GameLogic {
 
 
     // default phase, tracks the current phase of the concurrent game
-    Phase current_phase = Phase.OVER;
+    public Phase current_phase = Phase.OVER;
 
     // fields to store the players
     private Player p1, p2;
 
     // determines turn order
-    final ArrayList<Player> playerRotation = new ArrayList<>();
+    public final ArrayList<Player> playerRotation = new ArrayList<>();
 
     // keeps track of any active power card effects
     private PowerCard activatedPC;
@@ -37,7 +40,7 @@ public class GameLogic {
     private JButton buttonShow, buttonFinish, buttonRestart;
     private JLabel endGameMessage, activePCIndicator;
     private JPanel endGameWinCards;
-    JLabel[] endGameScoreCard;
+    public JLabel[] endGameScoreCard;
 
     // is run each time the phase changes and to apply any active power card effects (if any)
     private void phaseChange(Phase phase){

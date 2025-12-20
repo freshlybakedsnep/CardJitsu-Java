@@ -1,4 +1,6 @@
-package GUI;
+package GUI.Behaviors;
+
+import GUI.CardVariants.*;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;

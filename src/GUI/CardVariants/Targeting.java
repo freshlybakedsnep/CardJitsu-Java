@@ -1,4 +1,6 @@
-package GUI;
+package GUI.CardVariants;
+
+import GUI.Player;
 
 import java.util.ArrayList;
 

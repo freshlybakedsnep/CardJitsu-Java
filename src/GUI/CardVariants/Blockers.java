@@ -1,9 +1,12 @@
-package GUI;
+package GUI.CardVariants;
+
+import GUI.Behaviors.Phase;
+import GUI.Player;
 
 import java.util.ArrayList;
 
-import static GUI.AssetManager.GetImage;
-import static GUI.AssetManager.GetKey;
+import static GUI.Behaviors.AssetManager.GetImage;
+import static GUI.Behaviors.AssetManager.GetKey;
 
 public class Blockers extends Targeting implements PowerCard{
     String msg;

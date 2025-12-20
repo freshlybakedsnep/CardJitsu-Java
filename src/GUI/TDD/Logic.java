@@ -1,8 +1,8 @@
 package GUI.TDD;
 
-import GUI.Card;
-import GUI.Morphers;
-import GUI.NumberChange;
+import GUI.CardVariants.Card;
+import GUI.CardVariants.Morphers;
+import GUI.CardVariants.NumberChange;
 
 public class Logic {
     static int byType(Card card1, Card card2){

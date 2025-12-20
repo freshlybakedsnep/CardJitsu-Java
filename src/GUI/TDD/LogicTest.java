@@ -1,8 +1,8 @@
 package GUI.TDD;
 
-import GUI.Card;
-import GUI.Morphers;
-import GUI.NumberChange;
+import GUI.CardVariants.Card;
+import GUI.CardVariants.Morphers;
+import GUI.CardVariants.NumberChange;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 

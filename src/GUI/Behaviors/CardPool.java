@@ -1,5 +1,6 @@
-package GUI;
+package GUI.Behaviors;
 
+import GUI.CardVariants.*;
 import java.util.*;
 
 public class CardPool{

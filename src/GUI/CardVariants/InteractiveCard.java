@@ -1,34 +1,36 @@
-package GUI;
+package GUI.CardVariants;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.geom.RoundRectangle2D;
 
-import static GUI.AssetManager.*;
+import GUI.Behaviors.AssetManager;
+
+import static GUI.Behaviors.AssetManager.*;
 
 public class InteractiveCard {
     // basically stores the card it is supposed to display
-    Card card;
+    public Card card;
 
     // the interactive card has two displays and is managed by
     private final CardLayout sides = new CardLayout();
 
     // both displays are added to
-    JPanel cardContainer;
+    public JPanel cardContainer;
     // which handles whether the card is visible or not
 
     // display1: cardFront
-    JToggleButton button;       // makes the card clickable
-    JLabel background;          // holds the border of the card and its power card effect
-    JLabel foreground;          // holds the card's type and number
-    JLabel powerEffect;         // holds whatever PowerCard effect it has (if any)
+    public JToggleButton button;       // makes the card clickable
+    public JLabel background;          // holds the border of the card and its power card effect
+    public JLabel foreground;          // holds the card's type and number
+    public JLabel powerEffect;         // holds whatever PowerCard effect it has (if any)
 
     // fields used in various methods
     private final int marginBorder;
     private final int typeIcon;
     private final int powIcon;
 
-    boolean isBlocked;
+    public boolean isBlocked;
 
     public InteractiveCard(double mult){
         int width = (int) (78 * mult);

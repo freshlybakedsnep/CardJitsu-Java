@@ -1,4 +1,4 @@
-package GUI;
+package GUI.Behaviors;
 
 public enum Phase {
     IDLE,   // idle phase, 'walang nangyayari~'

@@ -1,12 +1,17 @@
 package GUI;
 
+import GUI.Behaviors.CardPool;
+import GUI.Behaviors.GameLogic;
+import GUI.CardVariants.Card;
+import GUI.CardVariants.InteractiveCard;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ItemEvent;
 import java.util.*;
 
-import static GUI.AssetManager.GetImage;
-import static GUI.AssetManager.HexMe;
+import static GUI.Behaviors.AssetManager.GetImage;
+import static GUI.Behaviors.AssetManager.HexMe;
 
 public class Player{
     // static classes to keep track of the player's score
@@ -67,7 +72,7 @@ public class Player{
     public Card playedCard;
 
     // GUI elements to determine which was affected by the active power card
-    JLabel pcCardAffected,  //
+    public JLabel pcCardAffected,  //
             pcHandAffected;
 
     final JButton lockCardButton,

@@ -1,10 +1,12 @@
 package GUI;
 
+import GUI.CardVariants.InteractiveCard;
+
+import java.awt.*;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
-import java.awt.*;
 
-import static GUI.AssetManager.*;
+import static GUI.Behaviors.AssetManager.*;
 
 public class PlayerField{
     // GUI components

@@ -1,4 +1,4 @@
-package GUI;
+package GUI.CardVariants;
 
 public class Card implements Cloneable{
     public static final String[] colors = {"red", "blue", "yellow", "green", "orange", "purple"};

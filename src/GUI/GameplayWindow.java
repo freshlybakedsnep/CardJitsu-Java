@@ -1,9 +1,13 @@
 package GUI;
 
+import GUI.Behaviors.CardPool;
+import GUI.Behaviors.GameLogic;
+import GUI.Behaviors.Phase;
+
 import javax.swing.*;
 import java.awt.*;
 
-import static GUI.AssetManager.*;
+import static GUI.Behaviors.AssetManager.*;
 
 // TLDR, this just handles the sectioning of our GameScreen
 public class GameplayWindow {

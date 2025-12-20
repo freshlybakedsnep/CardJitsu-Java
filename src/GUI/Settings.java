@@ -1,5 +1,8 @@
 package GUI;
 
+import GUI.Behaviors.AssetManager;
+import GUI.Behaviors.CardPool;
+
 import javax.swing.*;
 import javax.swing.text.NumberFormatter;
 import java.awt.*;
@@ -7,7 +10,7 @@ import java.text.NumberFormat;
 import java.text.ParseException;
 import java.util.*;
 
-import static GUI.AssetManager.*;
+import static GUI.Behaviors.AssetManager.*;
 
 public class Settings {
     JPanel window = new AssetManager.CustomWindow();

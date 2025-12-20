@@ -1,7 +1,10 @@
-package GUI;
+package GUI.CardVariants;
 
-import static GUI.AssetManager.GetImage;
-import static GUI.AssetManager.GetKey;
+import GUI.Behaviors.Phase;
+import GUI.Player;
+
+import static GUI.Behaviors.AssetManager.GetImage;
+import static GUI.Behaviors.AssetManager.GetKey;
 
 public class Morphers extends Targeting implements PowerCard{
     String msg;

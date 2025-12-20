@@ -1,11 +1,13 @@
 package GUI;
 
+import GUI.Behaviors.AssetManager;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
-import static GUI.AssetManager.*;
+import static GUI.Behaviors.AssetManager.*;
 
 public class Tutorial {
 

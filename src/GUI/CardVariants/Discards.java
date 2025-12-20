@@ -1,14 +1,17 @@
-package GUI;
+package GUI.CardVariants;
+
+import GUI.Behaviors.Phase;
+import GUI.Player;
 
 import java.util.ArrayList;
 import java.util.Collections;
 
-import static GUI.AssetManager.GetImage;
-import static GUI.AssetManager.GetKey;
+import static GUI.Behaviors.AssetManager.GetImage;
+import static GUI.Behaviors.AssetManager.GetKey;
 
 public class Discards extends Targeting implements PowerCard{
     public enum range {ST, AOE}
-    range focus;
+    public range focus;
 
     public void SetFocus(range f){
         focus = f;

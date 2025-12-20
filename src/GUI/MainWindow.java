@@ -1,9 +1,11 @@
 package GUI;
 
+import GUI.Behaviors.Phase;
+
 import javax.swing.*;
 import java.awt.*;
 
-import static GUI.AssetManager.*;
+import static GUI.Behaviors.AssetManager.*;
 
 public class MainWindow {
     // the only frame that holds all our GUI elements
