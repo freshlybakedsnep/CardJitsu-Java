@@ -83,4 +83,9 @@ The base game has been finished and is running with the intended functionalities
 #12/19/2025:
 - finished the Tutorial pane
 - actually fixed the bug lol, and cleaned a few bits of code all around
-- can now be considered finished... yea you cant rename the player names... scrapped feature unless otherwise.
+- can now be considered finished... yea you cant rename the player's name... scrapped feature unless otherwise.
+
+#12/20/2025:
+- added comments and grouped certain classes into modules.
+- TDD now separated as its own module.
+- Output will can be considered finished.
