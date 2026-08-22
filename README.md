@@ -199,7 +199,7 @@ java -cp bin TDD.GameLogicTests
 
 ---
 ## 📝 Educational Disclaimer
-This project is a student-created educational tribute to the now shutdown Club Penguin minigame: Card Jitsu. It is developed strictly for learning purposes and portfolio demonstration. No commercial use is intended or planned. Club Penguin was discontinued by Disney in 2017.
+This project is a student-created educational tribute to the now shutdown Club Penguin minigame: Card-Jitsu. It is developed strictly for learning purposes and portfolio demonstration. No commercial use is intended or planned. Club Penguin was discontinued by Disney in 2017.
 
 **Asset Attribution:**
 - Game assets sourced from public fan archives
