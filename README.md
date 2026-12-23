@@ -198,22 +198,13 @@ java -cp bin TDD.GameLogicTests
 3. Click Build
 
 ---
-## 📝 Educational Disclaimer
-This project is a student-created educational tribute to the now shutdown Club Penguin minigame: Card-Jitsu. It is developed strictly for learning purposes and portfolio demonstration. No commercial use is intended or planned. Club Penguin was discontinued by Disney in 2017.
-
-**Asset Attribution:**
-- Game assets sourced from public fan archives
-- Fonts sourced from publicly available free font repositories
-- Original game mechanics adapted for educational purposes
-
----
-## License
-This project is licensed under the MIT License – see the [LICENSE](LICENSE) file for details.
+## 📝 License & Disclaimer
+- **Source Code:** The Java source code in this repository is licensed under the [MIT License](LICENSE).
+- **Educational & Asset Disclaimer:** This is a non-commercial student project created strictly for educational and portfolio purposes. Game mechanics, visual assets, and card designs are based on *Club Penguin: Card-Jitsu* (© Disney, discontinued in 2017) and were sourced from public fan archives and free font repositories. All rights to original assets belong to their respective owners.
 
 ---
 **Course:** CMSC 22 (Fundamentals of Object-Oriented Programming)  
 **Project Period:** November 14, 2025 - December 20, 2025  
 **Status:** ✅ Complete
-
 **Author:** Gabrielle Sumergido  
 **Repository:** [freshlybakedsnep/CardJitsu-Java](https://github.com/freshlybakedsnep/CardJitsu-Java)
